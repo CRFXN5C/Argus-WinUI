@@ -297,7 +297,7 @@ impl CellSpec {
                     )
                 {
                     spec.background =
-                        reading.map(|value| p.heat.opacity(theme::heat_alpha(field.key, value)));
+                        reading.map(|value| p.accent.opacity(theme::heat_alpha(field.key, value)));
                 }
             }
         }

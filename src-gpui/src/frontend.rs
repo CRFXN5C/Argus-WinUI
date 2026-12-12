@@ -443,11 +443,11 @@ impl Desktop {
         let font_size = appearance::FONT_SIZE.load(&prefs);
         let filters = tables::saved_filters(&prefs);
         let details_mode =
-            DetailsMode::parse(&prefs.get("detailsPanel", Value::String("open".into())));
+            DetailsMode::parse(&prefs.get("detailsPanel", Value::String("closed".into())));
         let details_width = prefs
             .get("detailsWidth", f32::from(theme::dimension("detailsWidth")))
             .clamp(Self::DETAILS_MIN_WIDTH, Self::DETAILS_MAX_WIDTH);
-        let nav_top = prefs.get::<String>("navPosition", "top".into()) == "top";
+        let nav_top = prefs.get::<String>("navPosition", "side".into()) == "top";
         let nav_expanded = prefs.get("navExpanded", false);
         let nav_width = Desktop::clamp_nav_width(prefs.get("navWidth", layout::NAV_WIDTH));
         let sections: HashSet<String> = prefs

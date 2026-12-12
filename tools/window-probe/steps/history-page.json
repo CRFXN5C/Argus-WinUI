@@ -2,7 +2,7 @@
   "about": "历史页的主要交互：悬停与固定时刻、选取区间、回到最新、添加第二条轨道、滚轮与键盘的缩放和平移、拖动后保持暂停、从最右列打开行菜单，并截取按名称排序的分组和浅色主题，最后单击“磁盘”表头核对进程表按该列降序排序（检查 `columns` 的 `sort`）。",
   "window": [1280, 900],
   "steps": [
-    { "control": { "page": "history", "pointerOutside": true }, "inspect": "layout", "label": "default", "capture": "default",
+    { "control": { "page": "history", "navPosition": "top", "pointerOutside": true }, "inspect": "layout", "label": "default", "capture": "default",
       "expect": { "history.follow": true, "history.lanes.0.reading": "cpu", "history.lanes.0.overlay": "cpuTemp", "history.points.bucket": 1000, "history.mode": "moment" } },
     { "control": { "mouse": { "type": "move", "x": 700, "y": 360 } }, "wait": 400, "capture": "hover" },
     { "control": { "mouse": { "type": "down", "x": 700, "y": 360 } }, "wait": 60 },

@@ -1,3 +1,8 @@
+> **Windows 11 风格实验分支 · 非官方版本 · 2026-12-13**
+>
+> 本分支基于 [Ray-lea/Argus](https://github.com/Ray-lea/Argus/tree/acddf326d76863180b2b4ccaf1eb55c910cc7e91)，修改了默认侧栏、进程命令栏、搜索提示、资源热力色和部分界面测试。保留原项目的 AGPL-3.0-or-later 许可。
+> 下方下载与更新链接指向上游。自行构建本分支可运行 `node scripts/build.mjs --installer`。安装包沿用上游应用标识，可能覆盖已有 Argus，更新也可能切回上游版本。
+
 <div align="center">
 
 <img src="resources/logo.svg" width="112" height="112" alt="Argus 标志">

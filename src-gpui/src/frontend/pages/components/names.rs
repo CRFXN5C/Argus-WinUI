@@ -116,7 +116,7 @@ impl Desktop {
                 .child(tr!("components.taskbar.name.shown", name = name))
         });
         let least = if swap.is_some() {
-            MORE + 8. + super::swap::SWAP
+            MORE + 4. + super::swap::SWAP
         } else {
             MORE
         };
@@ -125,7 +125,7 @@ impl Desktop {
             .min_w(px(least))
             .flex()
             .items_center()
-            .gap(px(8.))
+            .gap(px(4.))
             .children(shown)
             .children(swap)
             .child(more)

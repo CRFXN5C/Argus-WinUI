@@ -254,7 +254,7 @@ pub fn apply(mode: ThemeMode, window: &mut Window, cx: &mut App) {
     tokens.colors.destructive_foreground = color("on-danger");
     tokens.colors.border = color("stroke");
     tokens.colors.input = color("control");
-    tokens.colors.ring = color("accent");
+    tokens.colors.ring = tokens.colors.primary;
     tokens.typography.md.size = font(base_font_size());
     tokens.typography.sans = sans;
     theme.apply_semantic_tokens(&tokens);
@@ -673,15 +673,22 @@ pub fn heat_alpha(field: &str, value: f64) -> f32 {
     };
     let rule = &heat[kind];
     let minimum = rule["minimum"].as_f64().expect("heat threshold");
-    if value < minimum || !value.is_finite() {
+    if !value.is_finite() || value < 0. {
         return 0.;
+    }
+    // A measured idle resource still belongs to the tinted column. Unavailable
+    // readings stay clear, as do cumulative counters and idle power labels.
+    let idle = heat["idleOpacity"].as_f64().expect("idle resource opacity");
+    if value < minimum {
+        return idle as f32;
     }
     let level = if kind == "rate" {
         (value / minimum + 1.).log10() / rule["logScale"].as_f64().unwrap()
     } else {
         value / rule["full"].as_f64().unwrap()
     };
-    (level.clamp(0., 1.) * heat["opacity"].as_f64().unwrap()) as f32
+    let peak = heat["opacity"].as_f64().expect("peak resource opacity");
+    (idle + level.clamp(0., 1.) * (peak - idle)) as f32
 }
 /// The interface's slower motion, 250 ms on the Fluent move curve; still under reduced motion.
 pub fn transition_slow(cx: &App) -> gpui_kit::base::motion::Transition {
@@ -871,6 +878,23 @@ pub fn network(value: f64, bits: bool) -> String {
 #[cfg(test)]
 mod tests {
     use gpui_kit::gpui::LineWrapper;
+
+    #[test]
+    fn resource_heat_separates_idle_usage_from_missing_data() {
+        for field in ["cpu", "gpu", "mem", "net", "io"] {
+            for missing in [-1., f64::NAN, f64::INFINITY] {
+                assert_eq!(super::heat_alpha(field, missing), 0.);
+            }
+            let idle = super::heat_alpha(field, 0.);
+            let peak = super::heat_alpha(field, 1e12);
+            assert!(idle > 0. && idle < peak && peak < 1.);
+        }
+        assert!(super::heat_alpha("cpu", 15.) < super::heat_alpha("cpu", 30.));
+        assert_eq!(
+            super::heat_alpha("cpu", 50.),
+            super::heat_alpha("cpu", 100.)
+        );
+    }
 
     #[test]
     fn heat_is_limited_to_live_resource_usage() {

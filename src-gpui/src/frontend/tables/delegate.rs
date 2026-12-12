@@ -545,7 +545,12 @@ impl TableDelegate for NativeTable {
                             )
                         },
                     )
-                    .child(raised_brackets(total, theme::font(15.)))
+                    .child(if field.key == "name" {
+                        // Keep translated counts on one baseline inside the clipped header.
+                        total.into_any_element()
+                    } else {
+                        raised_brackets(total, theme::font(15.))
+                    })
                     .children(leak_mark),
             );
         }

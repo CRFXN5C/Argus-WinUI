@@ -658,7 +658,7 @@ impl Desktop {
                     self.dismiss_star();
                 }
             }
-            "navPosition" => self.nav.nav_top = value.as_str() != Some("side"),
+            "navPosition" => self.nav.nav_top = value.as_str() == Some("top"),
             "navExpanded" => self.nav.nav_expanded = value.as_bool().unwrap_or(false),
             "historyRange" => {
                 if let Some(id) = value.as_str() {

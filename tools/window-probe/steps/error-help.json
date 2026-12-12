@@ -2,6 +2,7 @@
   "about": "核对报错下方的“查看解决办法”：用 `data` 注入特权服务与管理员运行因 `C:\\Program Files` 允许其他账户写入而失败的状态，两张卡片各显示链接，单击后请求打开对应小节（`open_help` 的 `help` 参数），所有者不正确时改指另一小节；用 `resolve` 给出宿主带小节的失败结果（读取服务状态被拒绝、内核传感器的设备异常、首次启动引导中安装服务失败），核对链接随错误一起显示并指向各自的小节。断言不含文案，可更换 `--language` 查看各语言的排版。",
   "window": [1280, 860],
   "steps": [
+    {"note":"Fixed coordinates below refer to the original top navigation layout.","control":{"navPosition":"top","details":"open","preference":{"vitalsMode":"auto"}},"wait":500},
     { "note": "The folder check refused both: each card says so, with the way to the guide's section." },
     { "control": { "page": "settings", "settingsSection": "privilege", "theme": "dark", "pointerOutside": true,
         "data": {

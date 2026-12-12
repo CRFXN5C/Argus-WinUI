@@ -571,8 +571,9 @@ impl Desktop {
                     )
                 })
                 .when(!top, |tab| {
-                    tab.h(px(36.))
-                        .justify_start()
+                    tab.h(px(40.))
+                        .when(self.nav.nav_expanded, |tab| tab.justify_start())
+                        .when(!self.nav.nav_expanded, |tab| tab.px_0().justify_center())
                         .gap(px(spacing))
                         .when(chosen, |tab| tab.bg(hover_strong))
                         .child(
@@ -780,8 +781,7 @@ impl Desktop {
             })
             .into_any_element()
     }
-    /// A toolbar button with the shared button style: 32 px, a stroke border with a
-    /// stronger bottom edge, the control surface, and the accent while pressed.
+    /// Flat command bar actions keep their hit area when the label collapses.
     /// Without text it is a square icon button.
     pub(in crate::frontend) fn tool_button(
         &self,
@@ -818,13 +818,10 @@ impl Desktop {
             .when(text.is_empty(), |b| b.w(px(32.)))
             .when(!text.is_empty(), |b| b.px(px(12.)))
             .rounded(px(4.))
-            .border_1()
-            .border_color(p.stroke)
-            .bg(p.control_face)
+            .when(pressed, |b| b.bg(p.control_checked))
             .text_color(color)
-            .hover(move |s| s.bg(p.control_hover))
+            .hover(move |s| s.bg(if pressed { p.hover_strong } else { p.hover }))
             .active(move |s| s.bg(p.press).text_color(p.muted))
-            .child(widgets::control_edge(&p))
             .accessibility_label(text.clone())
             .when_some(glyph, |b, name| {
                 b.child(self.moving_icon(&id, name, Some(color), None))
@@ -968,7 +965,11 @@ impl Desktop {
                     // (`.process.search > svg`, `padding-left: 34px`).
                     .when(empty, |d| {
                         d.child(widgets::placeholder(
-                            placeholder.clone(),
+                            if width < fit {
+                                label("settings.shortcuts.searchTitle").into()
+                            } else {
+                                placeholder.clone()
+                            },
                             px(34.),
                             if hint { hint_width } else { px(12.) },
                             &p,
@@ -1158,9 +1159,32 @@ impl Desktop {
                         )
                     })
                     .collect();
-                row.child(self.segments("process-view", views, cx))
-                    .child(self.visibility_controls(cx))
-                    .child(self.details_button(cx))
+                row.when(!self.navigation_at_top(window), |row| {
+                    let name = label("shell.more.runTask");
+                    let text = if level >= FOLD {
+                        String::new()
+                    } else {
+                        name.clone()
+                    };
+                    row.child(
+                        self.tool_button(
+                            "run-new-task",
+                            text,
+                            Some("RunTaskIcon"),
+                            FrontendAction::Dialog("task".into(), json!({})),
+                            false,
+                            cx,
+                        )
+                        .accessibility_label(name.clone())
+                        .tooltip(move |window, cx| {
+                            widgets::tooltip(format!("{name}  Ctrl+N"), window, cx)
+                        }),
+                    )
+                    .child(div().w(px(1.)).h(px(20.)).bg(self.nav.palette.stroke))
+                })
+                .child(self.segments("process-view", views, cx))
+                .child(self.visibility_controls(cx))
+                .child(self.details_button(cx))
             }
             Page::Services => row.child(self.service_actions(cx)),
             Page::Performance => row.child(self.compact_device_controls(cx)),
@@ -1201,12 +1225,18 @@ impl Desktop {
             .h(px(32.))
             .flex_shrink_0()
             .font_family(theme::display_font())
-            .text_size(theme::font(20.))
-            .font_weight(theme::LABEL_WEIGHT)
+            .text_size(theme::font(16.))
+            .font_weight(FontWeight::SEMIBOLD)
             .text_color(p.ink)
             .whitespace_nowrap()
             .child(label(&format!("shell.page.{}", self.nav.page)));
-        self.page_bar(title.into_any_element(), window, cx)
+        div()
+            .size_full()
+            .pt(px(8.))
+            .border_b_1()
+            .border_color(p.stroke)
+            .child(self.page_bar(title.into_any_element(), window, cx))
+            .into_any_element()
     }
     /// The details pane's button: three modes in turn (always, when a process
     /// is selected, never), a right click picks one. Lit while the pane can
@@ -1606,7 +1636,7 @@ impl Desktop {
     /// before it: `fit_toolbar` passes over those that do not.
     fn draws_level(&self, level: u8, navigation_at_top: bool) -> bool {
         match level {
-            FOLD => self.has_choices(),
+            FOLD => self.has_choices() || (!navigation_at_top && self.nav.page == Page::Processes),
             ICONS => navigation_at_top,
             _ => true,
         }
@@ -2017,8 +2047,8 @@ impl Desktop {
             .relative()
             .flex()
             .items_center()
-            .h(px(20.))
-            .my(px(-2.))
+            .h(px(22.))
+            .my(px(-3.))
             .border_1()
             .border_color(if paused {
                 p.accent.opacity(0.55)
@@ -2185,13 +2215,13 @@ impl Render for Desktop {
             cx,
         );
         // Beside the side navigation the page bar heads the page: its row
-        // (32 px and the 6 px gap below) and the controls' own row.
+        // (32 px with 8 px above and below) and the controls' own row.
         let header = (!navigation_at_top).then(|| {
             self.region(
                 regions::RegionKind::Header,
                 StyleRefinement::default()
                     .w_full()
-                    .h(px(32. + 6.) + bar_extra)
+                    .h(px(48.) + bar_extra)
                     .flex_shrink_0(),
                 cx,
             )
@@ -2226,6 +2256,7 @@ impl Render for Desktop {
             .child(
                 div()
                     .id("page-and-status")
+                    .when(!navigation_at_top, |pane| pane.bg(p.layer))
                     .flex_1()
                     .min_w_0()
                     .min_h_0()

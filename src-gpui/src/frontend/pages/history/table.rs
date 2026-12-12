@@ -1158,7 +1158,7 @@ impl Desktop {
                             .flex()
                             .items_center()
                             .justify_end()
-                            .when(c.alpha > 0., |d| d.bg(p.heat.opacity(c.alpha)))
+                            .when(c.alpha > 0., |d| d.bg(p.accent.opacity(c.alpha)))
                             .when(c.quiet, |d| d.text_color(p.faint))
                             .child(div().min_w_0().truncate().child(c.text.clone()))
                     };

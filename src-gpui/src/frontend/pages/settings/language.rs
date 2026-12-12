@@ -51,7 +51,7 @@ impl Desktop {
 
     pub(super) fn vitals_mode_setting(&self, cx: &mut Context<Self>) -> AnyElement {
         let modes = ["auto", "show", "hide"];
-        let current = self.prefs.get::<String>("vitalsMode", "auto".into());
+        let current = self.prefs.get::<String>("vitalsMode", "hide".into());
         self.select(
             "settings-vitals-mode",
             label("settings.vitals.title"),
