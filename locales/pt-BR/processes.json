@@ -73,6 +73,10 @@
       "label": "Memória",
       "title": "Conjunto de trabalho privado: memória física usada exclusivamente por este processo"
     },
+    "disk": {
+      "label": "Disco",
+      "title": "Bytes lidos e gravados no disco por segundo, sem tráfego de rede"
+    },
     "diskRead": {
       "label": "Leitura de disco",
       "title": "Bytes lidos do disco por segundo; exclui rede e outros dispositivos de I/O"

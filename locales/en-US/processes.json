@@ -71,6 +71,10 @@
       "label": "Memory",
       "title": "Private working set: physical memory used by this process alone"
     },
+    "disk": {
+      "label": "Disk",
+      "title": "Bytes read from and written to disk per second, excluding network traffic"
+    },
     "diskRead": {
       "label": "Disk read",
       "title": "Disk bytes read per second; excludes network and other device I/O"

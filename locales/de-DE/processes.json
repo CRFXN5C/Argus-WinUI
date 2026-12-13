@@ -71,6 +71,10 @@
       "label": "Arbeitsspeicher",
       "title": "Privater Arbeitssatz: physischer Speicher, der nur von diesem Prozess verwendet wird"
     },
+    "disk": {
+      "label": "Datenträger",
+      "title": "Pro Sekunde gelesene und geschriebene Bytes auf dem Datenträger, ohne Netzwerkverkehr"
+    },
     "diskRead": {
       "label": "Datenträger lesen",
       "title": "Pro Sekunde vom Datenträger gelesene Bytes, ohne Netzwerk- und sonstige Geräte-I/O"

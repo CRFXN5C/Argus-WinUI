@@ -58,6 +58,12 @@ impl Desktop {
                 }
             }
             "io" => theme::bytes((sys.io_read + sys.io_write + sys.io_other) as f64, true),
+            "disk" => processes
+                .iter()
+                .filter_map(|p| argus_view_logic::columns::ProcessColumn::Disk.process_metric(p))
+                .reduce(|a, b| a + b)
+                .map(charts::byte_rate)
+                .unwrap_or_else(|| label("format.missing")),
             "diskRead" => processes
                 .iter()
                 .filter_map(|p| p.disk_read.map(|v| v as f64))

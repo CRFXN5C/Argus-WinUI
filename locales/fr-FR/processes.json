@@ -73,6 +73,10 @@
       "label": "Mémoire",
       "title": "Plage de travail privée : mémoire physique utilisée par ce processus seul"
     },
+    "disk": {
+      "label": "Disque",
+      "title": "Octets lus et écrits sur le disque par seconde, hors trafic réseau"
+    },
     "diskRead": {
       "label": "Lecture disque",
       "title": "Octets de disque lus par seconde ; exclut le réseau et autres appareils I/O"

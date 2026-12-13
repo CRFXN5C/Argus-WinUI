@@ -81,6 +81,7 @@ pub enum ProcessColumn {
     HardFaults,
     HardFaultRate,
     MemoryPriority,
+    Disk,
     DiskRead,
     DiskWrite,
     DiskReadOps,
@@ -181,6 +182,7 @@ impl ProcessColumn {
             "hardFaults" => Some(Self::HardFaults),
             "hardFaultRate" => Some(Self::HardFaultRate),
             "memoryPriority" => Some(Self::MemoryPriority),
+            "disk" => Some(Self::Disk),
             "diskRead" => Some(Self::DiskRead),
             "diskWrite" => Some(Self::DiskWrite),
             "diskReadOps" => Some(Self::DiskReadOps),
@@ -263,7 +265,8 @@ impl ProcessColumn {
     pub const fn is_disk(self) -> bool {
         matches!(
             self,
-            Self::DiskRead
+            Self::Disk
+                | Self::DiskRead
                 | Self::DiskWrite
                 | Self::DiskReadOps
                 | Self::DiskWriteOps
@@ -363,6 +366,10 @@ impl ProcessColumn {
             Self::Commit => Some(p.commit as f64),
             Self::VirtualSize => Some(p.counters.virtual_size as f64),
             Self::PageFaults => Some(f64::from(p.counters.page_faults)),
+            Self::Disk => match (p.disk_read, p.disk_write) {
+                (None, None) => None,
+                (read, write) => Some(read.unwrap_or(0) as f64 + write.unwrap_or(0) as f64),
+            },
             Self::DiskRead => p.disk_read.map(|v| v as f64),
             Self::DiskWrite => p.disk_write.map(|v| v as f64),
             Self::Io => Some((p.io_read + p.io_write + p.io_other) as f64),
@@ -820,6 +827,7 @@ pub const DEFINITIONS: &[Definition] = &[
         120.,
         false,
     ),
+    column(ProcessColumn::Disk, "disk", "io", Rate, 104., true),
     column(ProcessColumn::DiskRead, "diskRead", "io", Rate, 104., true),
     column(
         ProcessColumn::DiskWrite,
@@ -1005,19 +1013,7 @@ pub const DEFINITIONS: &[Definition] = &[
     ),
 ];
 
-pub const DEFAULTS: [&str; 11] = [
-    "name",
-    "pid",
-    "cpu",
-    "mem",
-    "diskRead",
-    "diskWrite",
-    "io",
-    "gpu",
-    "net",
-    "threads",
-    "handles",
-];
+pub const DEFAULTS: [&str; 7] = ["name", "pid", "cpu", "mem", "disk", "net", "gpu"];
 
 /// The optional sources of process columns that the snapshot measures.
 /// Selected columns of an unmeasured category stay selected but hidden.
@@ -1328,6 +1324,50 @@ mod tests {
             Preferences::parse(&json!({"selected":[]})).selected,
             ["name"]
         );
+    }
+
+    #[test]
+    fn compact_defaults_leave_saved_columns_alone() {
+        let defaults = Preferences::parse(&serde_json::Value::Null);
+        assert_eq!(
+            defaults.ordered_selected(),
+            ["name", "pid", "cpu", "mem", "disk", "net", "gpu"]
+        );
+        assert_eq!(
+            defaults
+                .visible(Sources::default())
+                .iter()
+                .map(|c| c.key)
+                .collect::<Vec<_>>(),
+            ["name", "pid", "cpu", "mem", "disk"]
+        );
+        let custom = ["name", "diskWrite", "io", "diskRead", "threads", "handles"];
+        assert_eq!(
+            Preferences::parse(&json!({"selected":custom})).ordered_selected(),
+            custom
+        );
+        assert!(!defaults.needs_extra_counters());
+    }
+
+    #[test]
+    fn combined_disk_rate_preserves_unknown_and_excludes_other_io() {
+        let disk = ProcessColumn::Disk;
+        assert_eq!(ProcessColumn::from_key("disk"), Some(disk));
+        assert!(disk.aggregate() && disk.is_disk());
+        let mut row = argus_core::ProcessRow {
+            io_read: 1024,
+            io_other: 4096,
+            ..Default::default()
+        };
+        assert_eq!(disk.process_metric(&row), None);
+        row.disk_read = Some(0);
+        assert_eq!(disk.process_metric(&row), Some(0.));
+        row.disk_write = Some(70);
+        assert_eq!(disk.process_metric(&row), Some(70.));
+        row.disk_read = Some(30);
+        assert_eq!(disk.process_metric(&row), Some(100.));
+        row.counters_pending = true;
+        assert_eq!(disk.process_metric(&row), None);
     }
 
     #[test]

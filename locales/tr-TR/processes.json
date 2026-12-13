@@ -71,6 +71,10 @@
       "label": "Bellek",
       "title": "Özel çalışma kümesi: yalnızca bu işlemin kullandığı fiziksel bellek"
     },
+    "disk": {
+      "label": "Disk",
+      "title": "Ağ trafiği hariç saniyede diske yazılan ve diskten okunan toplam bayt"
+    },
     "diskRead": {
       "label": "Disk okuma",
       "title": "Saniyede diskten okunan bayt; ağ ve diğer cihaz I/O'su hariç"
