@@ -15,7 +15,9 @@
 
 在同一行看清应用占用了多少 **CPU、内存、磁盘、GPU 和网络资源**。同一列里，占用越高，单元格的底色越醒目。比如图中的 Microsoft Edge 占用 11% 的 CPU，同时使用了 2.67 GB 内存和 15.3 MB/s 网络带宽。
 
-新配置默认收起左侧导航、顶部概况带和右侧详情栏，让进程表用足窗口空间。已有用户的布局偏好会保留，也可以在设置中切回顶部导航。
+默认显示**名称、PID、CPU、内存、磁盘、网络和 GPU**。磁盘列合计读写速率。右键单击表头，选择「选择列」可分别查看读写、I/O、线程和句柄。升级会保留已有布局，选择「恢复默认列」可切回七列并重置列宽和顺序。
+
+新配置默认收起左侧导航、顶部概况带和右侧详情栏，也可以在设置中切回顶部导航。
 
 | 展开侧栏，查看性能 | 从进程页运行新任务 |
 | --- | --- |
@@ -31,7 +33,7 @@
 <details>
 <summary>交给 AI 助手构建和验证</summary>
 
-> 请在有 PowerShell、Git 和编译环境的 Windows x64 电脑上，按本页和 AGENTS.md 构建 https://github.com/CRFXN5C/Argus-WinUI 的 win11-task-manager 分支，用普通权限启动免安装版，验证左侧导航、按 PID 搜索和新任务弹窗，以后从本地 target/release/argus.exe 启动，保留系统任务管理器。
+> 请在有 PowerShell、Git 和编译环境的 Windows x64 电脑上，按本页和 AGENTS.md 构建 <https://github.com/CRFXN5C/Argus-WinUI> 的 win11-task-manager 分支，用普通权限启动免安装版，验证左侧导航、按 PID 搜索和新任务弹窗，以后从本地 target/release/argus.exe 启动，保留系统任务管理器。
 
 </details>
 
@@ -188,7 +190,6 @@ AI 客户端只能读取数据，不能结束进程或更改设置；命令行�
   <a href="readme/README.ar.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/ar-inactive-dark.svg"><img src="docs/images/languages/ar-inactive-light.svg" alt="العربية" height="32"></picture></a>
 </p>
 <!-- languages:end -->
-
 
 <a id="code-signing-policy"></a>
 

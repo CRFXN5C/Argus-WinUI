@@ -176,6 +176,8 @@ Signing out the current user behaves like signing out from the **Start** menu—
 
 ## Choosing Process Columns
 
+New profiles start with **Name, PID, CPU, Memory, Disk, Network and GPU**. Disk combines disk reads and writes per second, using the available rate if only one is known. Missing readings stay blank or marked as unavailable. Network and GPU columns hide when their data sources are absent. To keep separate read and write rates, enable them under **Select columns**. Upgrades keep saved layouts. Right-click the header and choose **Restore default columns** to use the compact layout and reset column widths and order.
+
 Right-click the process table header to open the column menu. The upper section acts on the clicked column: sort ascending or descending, hide the column (except Name), and **Auto-size this column**. The lower section offers **Select columns**, **Auto-fit width**, **Full width**, and **Restore default columns**.
 
 To show or hide other columns:
