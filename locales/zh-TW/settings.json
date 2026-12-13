@@ -534,6 +534,20 @@
     "support": "專案與支援",
     "links": {
       "website": {
+        "title": "Argus 官網",
+        "download": "下載",
+        "guide": "使用指南",
+        "changelog": "更新記錄"
+      },
+      "repository": {
+        "title": "GitHub 存放庫",
+        "issues": "問題回報",
+        "discussions": "討論區",
+        "releases": "發行版本"
+      }
+    },
+    "forkLinks": {
+      "website": {
         "title": "專案首頁",
         "forkGuide": "使用指南",
         "forkBuild": "建置說明"

@@ -556,6 +556,20 @@
     "support": "프로젝트 및 지원",
     "links": {
       "website": {
+        "title": "Argus 공식 웹 사이트",
+        "download": "다운로드",
+        "guide": "사용자 가이드",
+        "changelog": "업데이트 기록"
+      },
+      "repository": {
+        "title": "GitHub 저장소",
+        "issues": "이슈",
+        "discussions": "토론",
+        "releases": "릴리스"
+      }
+    },
+    "forkLinks": {
+      "website": {
         "title": "프로젝트 홈",
         "forkGuide": "사용자 가이드",
         "forkBuild": "빌드 방법"

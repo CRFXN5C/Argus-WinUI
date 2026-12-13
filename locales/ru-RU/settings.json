@@ -591,6 +591,20 @@
     "support": "Проект и поддержка",
     "links": {
       "website": {
+        "title": "Сайт Argus",
+        "download": "Скачать",
+        "guide": "Руководство",
+        "changelog": "Изменения"
+      },
+      "repository": {
+        "title": "Репозиторий GitHub",
+        "issues": "Проблемы",
+        "discussions": "Обсуждения",
+        "releases": "Выпуски"
+      }
+    },
+    "forkLinks": {
+      "website": {
         "title": "О проекте",
         "forkGuide": "Руководство",
         "forkBuild": "Сборка"

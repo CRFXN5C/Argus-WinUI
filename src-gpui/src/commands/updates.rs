@@ -57,11 +57,6 @@ pub fn open_sensor_driver_page() -> Result<(), String> {
     app_commands::open_sensor_driver_page(&HostShellPort(None))
 }
 
-/// Opens the same project homepage shown in Settings and the installer.
-pub fn open_homepage() -> Result<(), String> {
-    app_commands::open_homepage(&HostShellPort(None))
-}
-
 /// Opens the source repository, where releases and issues are too.
 pub fn open_repository() -> Result<(), String> {
     app_commands::open_repository(&HostShellPort(None), updater::REPO)
@@ -88,15 +83,4 @@ pub fn open_help(help: crate::help::Help) -> Result<(), String> {
 /// Opens the newest release on GitHub, with the installer among its files.
 pub fn open_latest_release() -> Result<(), String> {
     app_commands::open_latest_release(&HostShellPort(None), updater::REPO)
-}
-
-/// Opens the group invitation in the default browser, which hands it to QQ.
-pub fn open_community() -> Result<(), String> {
-    app_commands::open_community(&HostShellPort(None))
-}
-
-/// Opens the Telegram channel in the default browser, which offers to hand it
-/// to Telegram.
-pub fn open_channel() -> Result<(), String> {
-    app_commands::open_channel(&HostShellPort(None))
 }

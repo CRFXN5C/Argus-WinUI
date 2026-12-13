@@ -556,6 +556,20 @@
     "support": "项目与支持",
     "links": {
       "website": {
+        "title": "Argus 官网",
+        "download": "下载",
+        "guide": "使用指南",
+        "changelog": "更新日志"
+      },
+      "repository": {
+        "title": "GitHub 仓库",
+        "issues": "问题反馈",
+        "discussions": "讨论区",
+        "releases": "发行版"
+      }
+    },
+    "forkLinks": {
+      "website": {
         "title": "项目主页",
         "forkGuide": "使用指南",
         "forkBuild": "构建说明"

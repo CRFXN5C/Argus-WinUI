@@ -91,7 +91,7 @@ impl Desktop {
         } else {
             self.visible_side_nav_width(window)
         };
-        let narrow = f32::from(window.viewport_size().width) - side_width < 420.;
+        let page_width = f32::from(window.viewport_size().width) - side_width;
         let p = self.nav.palette;
         div()
             .size_full()
@@ -115,7 +115,7 @@ impl Desktop {
                             .min_w_0()
                             .pt(px(4.))
                             .pb(px(32.))
-                            .child(self.about_overview(narrow, cx)),
+                            .child(self.about_overview(page_width, cx)),
                     )
                     .child(scrollbar::scrollbar(
                         "about-scrollbar",
@@ -127,7 +127,8 @@ impl Desktop {
     }
 
     /// The app and this build, then where to find help.
-    fn about_overview(&mut self, narrow: bool, cx: &mut Context<Self>) -> AnyElement {
+    fn about_overview(&mut self, page_width: f32, cx: &mut Context<Self>) -> AnyElement {
+        let narrow = page_width < 660.;
         let p = self.nav.palette;
         let connected = self.held.privilege.get().is_some_and(service_connected);
         let line = |text: String| {
@@ -371,7 +372,7 @@ impl Desktop {
             .flex_shrink_0()
             .gap(px(4.))
             .child(hero)
-            .child(self.project_links(narrow, cx))
+            .child(self.project_links(page_width < 500., cx))
             .child(
                 div()
                     .mt(px(24.))
@@ -454,7 +455,7 @@ impl Desktop {
     ) -> AnyElement {
         use super::super::shift::{Anchor, live};
         let p = self.nav.palette;
-        let title = label(&format!("settings.about.links.{id}.title"));
+        let title = label(&format!("settings.about.forkLinks.{id}.title"));
         let fill = theme::mix(p.layer, tone, 0.06);
         let lifted = theme::mix(p.layer, tone, 0.12);
         let link = theme::mix(tone, p.ink, 0.25);
@@ -544,7 +545,7 @@ impl Desktop {
             .children(pages.iter().map(|&(page, glyph)| {
                 self.btn_small(
                     format!("about-link-{id}-{page}"),
-                    label(&format!("settings.about.links.{id}.{page}")),
+                    label(&format!("settings.about.forkLinks.{id}.{page}")),
                     Some(glyph),
                     Tone::Ghost,
                 )

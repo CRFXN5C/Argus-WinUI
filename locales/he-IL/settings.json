@@ -584,6 +584,20 @@
     "support": "פרויקט ותמיכה",
     "links": {
       "website": {
+        "title": "אתר Argus",
+        "download": "הורדה",
+        "guide": "מדריך למשתמש",
+        "changelog": "יומן שינויים"
+      },
+      "repository": {
+        "title": "מאגר GitHub",
+        "issues": "בעיות",
+        "discussions": "דיונים",
+        "releases": "גרסאות"
+      }
+    },
+    "forkLinks": {
+      "website": {
         "title": "דף הפרויקט",
         "forkGuide": "מדריך למשתמש",
         "forkBuild": "בנייה"

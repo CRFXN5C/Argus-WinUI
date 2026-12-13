@@ -584,6 +584,20 @@
     "support": "Projet et support",
     "links": {
       "website": {
+        "title": "Site Web Argus",
+        "download": "Télécharger",
+        "guide": "Guide",
+        "changelog": "Modifications"
+      },
+      "repository": {
+        "title": "Dépôt GitHub",
+        "issues": "Signalements",
+        "discussions": "Discussions",
+        "releases": "Versions"
+      }
+    },
+    "forkLinks": {
+      "website": {
         "title": "Accueil du projet",
         "forkGuide": "Guide",
         "forkBuild": "Compiler"

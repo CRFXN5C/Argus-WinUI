@@ -577,6 +577,20 @@
     "support": "Proje ve destek",
     "links": {
       "website": {
+        "title": "Argus web sitesi",
+        "download": "İndir",
+        "guide": "Kullanım kılavuzu",
+        "changelog": "Değişiklik günlüğü"
+      },
+      "repository": {
+        "title": "GitHub deposu",
+        "issues": "Sorunlar",
+        "discussions": "Tartışmalar",
+        "releases": "Sürümler"
+      }
+    },
+    "forkLinks": {
+      "website": {
         "title": "Proje sayfası",
         "forkGuide": "Kullanım kılavuzu",
         "forkBuild": "Derleme"

@@ -605,6 +605,20 @@
     "support": "المشروع والدعم",
     "links": {
       "website": {
+        "title": "موقع Argus",
+        "download": "التنزيل",
+        "guide": "دليل المستخدم",
+        "changelog": "سجل التغييرات"
+      },
+      "repository": {
+        "title": "مستودع GitHub",
+        "issues": "المشكلات",
+        "discussions": "المناقشات",
+        "releases": "الإصدارات"
+      }
+    },
+    "forkLinks": {
+      "website": {
         "title": "صفحة المشروع",
         "forkGuide": "دليل المستخدم",
         "forkBuild": "البناء"
