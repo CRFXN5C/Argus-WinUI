@@ -162,6 +162,8 @@ AI 客户端只能读取数据，不能结束进程或更改设置；命令行�
 
 以下语言版本和签名策略由上游维护。本分支没有使用上游签名证书。
 
+<a href="https://argustask.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/website/zh-CN-dark.svg"><img src="docs/images/website/zh-CN-light.svg" alt="官网与在线体验"></picture></a>
+
 <!-- languages:start · node scripts/lang-bar.mjs -->
 <p align="center">
   <a href="#argus"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/zh-CN-active-dark.svg"><img src="docs/images/languages/zh-CN-active-light.svg" alt="简体中文" height="32"></picture></a>
