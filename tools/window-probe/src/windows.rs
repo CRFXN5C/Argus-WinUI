@@ -500,7 +500,7 @@ unsafe extern "system" fn find(hwnd: HWND, data: LPARAM) -> BOOL {
         class == "Zed::Window" && tool && unsafe { IsWindowVisible(hwnd).as_bool() }
     } else {
         String::from_utf16_lossy(&title[..nt])
-            .contains(metadata["productName"].as_str().expect("product name"))
+            .contains(metadata["displayName"].as_str().expect("display name"))
             && class == "Zed::Window"
             && !tool
     };

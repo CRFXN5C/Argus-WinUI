@@ -841,7 +841,7 @@ impl Desktop {
         let navigation_at_top = self.navigation_at_top(window);
         let compact_caption = caption::compact(window);
         let window_brand = if compact_caption {
-            SharedString::from(argus_app::config::product_name())
+            SharedString::from(argus_app::config::display_name())
         } else {
             argus_app::config::app_title().into()
         };
@@ -1885,6 +1885,10 @@ impl Desktop {
             "shell.status.versionHint",
             version = build,
             build = self.build_label()
+        )
+        .replace(
+            argus_app::config::product_name(),
+            argus_app::config::display_name(),
         );
         Button::new("version-badge")
             .flex()

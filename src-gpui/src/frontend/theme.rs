@@ -815,7 +815,15 @@ pub fn glyph(name: &str) -> Icon {
     Icon::empty().path(super::assets::icon_path(name)).size_4()
 }
 pub fn label(key: &str) -> String {
-    argus_core::i18n::text(key)
+    let text = argus_core::i18n::text(key);
+    match key {
+        "onboarding.welcome.title" | "settings.about.quit" | "components.panel.quit" => text
+            .replace(
+                argus_app::config::product_name(),
+                argus_app::config::display_name(),
+            ),
+        _ => text,
+    }
 }
 pub fn count(value: f64) -> String {
     crate::regional::count(value)

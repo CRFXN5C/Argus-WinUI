@@ -35,6 +35,11 @@ pub fn build_kind(display_version: &str, development: bool) -> BuildKind {
     }
 }
 
+/// User-facing name, independent of the existing Run and uninstall keys.
+pub fn display_name() -> &'static str {
+    manifest()["displayName"].as_str().expect("display name")
+}
+
 pub fn product_name() -> &'static str {
     manifest()["productName"].as_str().expect("product name")
 }
@@ -78,9 +83,9 @@ pub fn manifest() -> &'static serde_json::Value {
 }
 pub fn app_title() -> String {
     if cfg!(debug_assertions) {
-        argus_core::tr!("app.devTitle")
+        argus_core::tr!("app.devTitle").replace(product_name(), display_name())
     } else {
-        product_name().into()
+        display_name().into()
     }
 }
 

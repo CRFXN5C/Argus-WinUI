@@ -648,7 +648,7 @@ Function ArgusPageMain
   !insertmacro ArgusPaint $0 page
 
   !insertmacro ArgusLogo $1 dialog 34 64
-  !insertmacro ArgusText $1 dialog 108 44 "${PRODUCTNAME}" $ArgusFontHero ink
+  !insertmacro ArgusText $1 dialog 108 44 "${DISPLAYNAME}" $ArgusFontHero ink
   !insertmacro ArgusText $1 dialog 154 44 "$(ArgusTagline)" $ArgusFontBody ink2
 
   ${If} $ArgusCompare = 1

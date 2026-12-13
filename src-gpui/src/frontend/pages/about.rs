@@ -176,7 +176,7 @@ impl Desktop {
                             .font_family(theme::display_font())
                             .text_size(theme::font(24.))
                             .font_weight(theme::LABEL_WEIGHT)
-                            .child(argus_app::config::product_name()),
+                            .child(argus_app::config::display_name()),
                     )
                     .child(
                         div()

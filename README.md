@@ -1,6 +1,8 @@
 <div align="center">
 
-# Argus
+<a id="argus"></a>
+
+# Argus-WinUI by FXN5C
 
 **Windows 11 风格的任务管理器** · [浅色预览](docs/images/win11/processes-light.png) · [深色预览](docs/images/win11/processes-dark.png) · [从源码构建](#从源码构建)
 
@@ -24,7 +26,7 @@
 
 ## 试用这个分支
 
-本分支是 [Ray-lea/Argus](https://github.com/Ray-lea/Argus) 的非官方界面改版，更新于 2026-12-13。**上游 Releases 和官网下载的是原版。** 想体验图中的布局，请按下方步骤构建 `win11-task-manager` 分支。
+**Argus-WinUI by FXN5C** 是 [Ray-lea/Argus](https://github.com/Ray-lea/Argus) 的非官方界面改版，更新于 2026-12-13。**上游 Releases 和官网下载的是原版。** 想体验图中的布局，请按下方步骤构建 `win11-task-manager` 分支。
 
 <details>
 <summary>交给 AI 助手构建和验证</summary>
@@ -47,7 +49,7 @@ node scripts/build.mjs
 .\target\release\argus.exe
 ```
 
-打开进程页后，按 <kbd>Ctrl</kbd> + <kbd>F</kbd> 输入 `argus.exe`，应能看到 Argus 自身的进程。清空搜索即可恢复列表。
+打开进程页后，按 <kbd>Ctrl</kbd> + <kbd>F</kbd> 输入 `argus.exe`，应能看到 Argus-WinUI by FXN5C 自身的进程。清空搜索即可恢复列表。
 
 **需要安装版时**，装好 NSIS 3.13，在仓库根目录运行 `node scripts/build.mjs --installer`。生成的 x64 安装包位于 `target/release/bundle/nsis/`。本分支的本地构建未签名，安装需要管理员权限。安装包沿用原版的应用标识，可能覆盖已有安装，应用内更新也可能切回上游版本。
 

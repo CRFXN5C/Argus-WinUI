@@ -7,7 +7,7 @@ export const installerLanguages = {
   "de-DE": "GERMAN", "ja-JP": "JAPANESE", "ko-KR": "KOREAN", "fr-FR": "FRENCH", "ru-RU": "RUSSIAN",
   "tr-TR": "TURKISH", "pt-BR": "PORTUGUESEBR", "he-IL": "HEBREW", "uk-UA": "UKRAINIAN", "ar-SA": "ARABIC",
 };
-const variables = { version: "${DISPLAYVERSION}", oldVersion: "$ArgusOldVersion", installDir: "$INSTDIR", product: "${PRODUCTNAME}", code: "$0", programFiles: "$PROGRAMFILES64" };
+const variables = { version: "${DISPLAYVERSION}", oldVersion: "$ArgusOldVersion", installDir: "$INSTDIR", product: "${DISPLAYNAME}", code: "$0", programFiles: "$PROGRAMFILES64" };
 export function nsisText(text) {
   return text.replaceAll("$", () => "$$").replaceAll('"', '$\\"').replaceAll("\r", "").replaceAll("\n", "$\\r$\\n")
     .replace(/\{(\w+)\}/g, (_, key) => {
@@ -21,7 +21,7 @@ export function installerStrings(root) {
     const catalog = JSON.parse(readFileSync(join(root, "locales", locale, "installer.json"), "utf8"));
     for (const [key, value] of Object.entries(catalog)) {
       if (!/^\w+$/.test(key) || typeof value !== "string") throw Error(`Invalid installer string: ${locale}/${key}`);
-      lines.push(`LangString ${key} \${LANG_${language}} "${nsisText(value)}"`);
+      lines.push(`LangString ${key} \${LANG_${language}} "${nsisText(value.replace(/\bArgus\b/g, "{product}"))}"`);
     }
   }
   return lines.join("\n") + "\n";

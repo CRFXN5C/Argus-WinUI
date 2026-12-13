@@ -8,6 +8,7 @@ test("installer escapes paths and carries native updater restart flags", () => {
   const text = renderInstaller(
     {
       productName: "Argus",
+      displayName: "Argus-WinUI by FXN5C",
       publisher: "Test",
       version: "1.2.3-beta.1",
       homepage: "https://example.com",
@@ -25,6 +26,11 @@ test("installer escapes paths and carries native updater restart flags", () => {
   assert.ok(text.includes("C:\\a $$b\\argus.exe"));
   assert.ok(text.includes('!define VERSIONWITHBUILD "1.2.3.0"'));
   assert.ok(text.includes("--argus-launch-installed $R0"));
+  assert.ok(text.includes('!define PRODUCTNAME "Argus"'));
+  assert.ok(text.includes('!define DISPLAYNAME "Argus-WinUI by FXN5C"'));
+  assert.ok(text.includes('Uninstall\\${PRODUCTNAME}"'));
+  assert.ok(text.includes('"DisplayName" "${DISPLAYNAME}"'));
+  assert.ok(text.includes('CreateShortcut "$SMPROGRAMS\\${DISPLAYNAME}.lnk"'));
   assert.ok(!text.includes("WebView"));
   assert.ok(!text.includes("{{"));
 });
