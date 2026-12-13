@@ -1,60 +1,64 @@
-> **Windows 11 风格实验分支 · 非官方版本 · 2026-12-13**
->
-> 本分支基于 [Ray-lea/Argus](https://github.com/Ray-lea/Argus/tree/acddf326d76863180b2b4ccaf1eb55c910cc7e91)，修改了默认侧栏、进程命令栏、搜索提示、资源热力色和部分界面测试。保留原项目的 AGPL-3.0-or-later 许可。
-> 下方下载与更新链接指向上游。自行构建本分支可运行 `node scripts/build.mjs --installer`。安装包沿用上游应用标识，可能覆盖已有 Argus，更新也可能切回上游版本。
-
 <div align="center">
-
-<img src="resources/logo.svg" width="112" height="112" alt="Argus 标志">
 
 # Argus
 
-**快速、现代、信息丰富的 Windows 任务管理器**
-
-<!-- languages:start · node scripts/lang-bar.mjs -->
-<p align="center">
-  <a href="#argus"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/zh-CN-active-dark.svg"><img src="docs/images/languages/zh-CN-active-light.svg" alt="简体中文" height="32"></picture></a>
-  <a href="readme/README.zh-TW.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/zh-TW-inactive-dark.svg"><img src="docs/images/languages/zh-TW-inactive-light.svg" alt="繁體中文" height="32"></picture></a>
-  <a href="readme/README.en.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/en-inactive-dark.svg"><img src="docs/images/languages/en-inactive-light.svg" alt="English" height="32"></picture></a>
-  <a href="readme/README.es.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/es-inactive-dark.svg"><img src="docs/images/languages/es-inactive-light.svg" alt="Español" height="32"></picture></a>
-  <a href="readme/README.de.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/de-inactive-dark.svg"><img src="docs/images/languages/de-inactive-light.svg" alt="Deutsch" height="32"></picture></a>
-  <a href="readme/README.ja.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/ja-inactive-dark.svg"><img src="docs/images/languages/ja-inactive-light.svg" alt="日本語" height="32"></picture></a>
-  <a href="readme/README.ko.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/ko-inactive-dark.svg"><img src="docs/images/languages/ko-inactive-light.svg" alt="한국어" height="32"></picture></a>
-  <br>
-  <a href="readme/README.fr.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/fr-inactive-dark.svg"><img src="docs/images/languages/fr-inactive-light.svg" alt="Français" height="32"></picture></a>
-  <a href="readme/README.ru.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/ru-inactive-dark.svg"><img src="docs/images/languages/ru-inactive-light.svg" alt="Русский" height="32"></picture></a>
-  <a href="readme/README.tr.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/tr-inactive-dark.svg"><img src="docs/images/languages/tr-inactive-light.svg" alt="Türkçe" height="32"></picture></a>
-  <a href="readme/README.pt-BR.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/pt-BR-inactive-dark.svg"><img src="docs/images/languages/pt-BR-inactive-light.svg" alt="Português (Brasil)" height="32"></picture></a>
-  <a href="readme/README.uk.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/uk-inactive-dark.svg"><img src="docs/images/languages/uk-inactive-light.svg" alt="Українська" height="32"></picture></a>
-  <a href="readme/README.ar.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/ar-inactive-dark.svg"><img src="docs/images/languages/ar-inactive-light.svg" alt="العربية" height="32"></picture></a>
-</p>
-<!-- languages:end -->
-
-<a href="https://argustask.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/website/zh-CN-dark.svg"><img src="docs/images/website/zh-CN-light.svg" alt="官网与在线体验"></picture></a>
-
-[![最新版本](https://img.shields.io/github/v/release/Ray-lea/Argus?include_prereleases&sort=semver&label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=2f80ed)](https://github.com/Ray-lea/Argus/releases)
-[![下载量](https://img.shields.io/github/downloads/Ray-lea/Argus/total?label=%E4%B8%8B%E8%BD%BD%E9%87%8F&color=2ea44f)](https://github.com/Ray-lea/Argus/releases)
-[![平台](https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows%2010%20%2F%2011%20(x64%20%C2%B7%20ARM64)-0078D4)](#-系统要求)
-[![许可证](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-AGPL--3.0--or--later-A42E2B?logo=gnu&logoColor=white)](LICENSE)
-
-<a href="https://trendshift.io/repositories/310031?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-310031" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/310031/daily" alt="Ray-lea/Argus | Trendshift" width="250" height="55"/></a>
-<a href="https://trendshift.io/repositories/310031?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-310031" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/310031/daily?language=Rust" alt="Ray-lea/Argus | Trendshift Rust" width="250" height="55"/></a>
-<a href="https://upstar.dev/r/Ray-lea/Argus"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/Ray-lea/Argus/day/windows-dark.svg"><img alt="Upstar: #1 Riser Of The Day in Windows, December 6, 2026" src="https://upstar.dev/badge/Ray-lea/Argus/day/windows.svg" width="250" height="55"></picture></a>
-
-[特性](#-特性) · [对比](#-与系统任务管理器对比) · [下载](#-下载) · [文档](#-文档) · [交流与反馈](#-交流与反馈)
+**Windows 11 风格的任务管理器** · [浅色预览](docs/images/win11/processes-light.png) · [深色预览](docs/images/win11/processes-dark.png) · [从源码构建](#从源码构建)
 
 </div>
 
-<br>
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/screenshot-dark.png">
-  <img src="docs/images/screenshot-light.png" alt="Argus 进程页，按名称升序排列的应用及其资源占用。上方曲线展示最近一分钟的 CPU、内存、磁盘、网络与 GPU 负载。">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/win11/processes-dark.png">
+  <img src="docs/images/win11/processes-light.png" width="100%" alt="Argus 进程页，左侧是折叠导航，顶部是搜索和运行新任务，进程按 CPU 占用降序排列">
 </picture>
 
-<br>
+在同一行看清应用占用了多少 **CPU、内存、磁盘、GPU 和网络资源**。同一列里，占用越高，单元格的底色越醒目。比如图中的 Microsoft Edge 占用 11% 的 CPU，同时使用了 2.67 GB 内存和 15.3 MB/s 网络带宽。
 
-Argus 采用 Rust 直接调用 Windows 原生接口，基于 GPUI Kit 原生组件构建界面，图表曲线随屏幕刷新率连续流动。项目名称取自希腊神话中的百眼巨人阿尔戈斯（Argus Panoptes）。
+新配置默认收起左侧导航、顶部概况带和右侧详情栏，让进程表用足窗口空间。已有用户的布局偏好会保留，也可以在设置中切回顶部导航。
+
+| 展开侧栏，查看性能 | 从进程页运行新任务 |
+| --- | --- |
+| [![浅色性能页，展开侧栏后显示九个页面名称、设备列表和 CPU 曲线](docs/images/win11/performance-light.png)](docs/images/win11/performance-light.png) | [![深色进程页上的运行新任务对话框，默认以当前用户普通权限运行](docs/images/win11/task-dark.png)](docs/images/win11/task-dark.png) |
+| 按 <kbd>Ctrl</kbd> + <kbd>2</kbd> 看最近 60 秒的 CPU 曲线，按住 <kbd>Ctrl</kbd> 暂停刷新，松开后继续。 | 点击命令栏的 **运行新任务**，或按 <kbd>Ctrl</kbd> + <kbd>N</kbd>。输入 `notepad` 并回车即可打开记事本，按 <kbd>Esc</kbd> 可取消。 |
+
+<sub>截图来自本分支的 Windows 11 实际窗口，进程和读数使用项目演示数据。点击图片可查看原图。</sub>
+
+## 试用这个分支
+
+本分支是 [Ray-lea/Argus](https://github.com/Ray-lea/Argus) 的非官方界面改版，更新于 2026-12-13。**上游 Releases 和官网下载的是原版。** 想体验图中的布局，请按下方步骤构建 `win11-task-manager` 分支。
+
+<details>
+<summary>交给 AI 助手构建和验证</summary>
+
+> 请在有 PowerShell、Git 和编译环境的 Windows x64 电脑上，按本页和 AGENTS.md 构建 https://github.com/CRFXN5C/Argus 的 win11-task-manager 分支，用普通权限启动免安装版，验证左侧导航、按 PID 搜索和新任务弹窗，以后从本地 target/release/argus.exe 启动，保留系统任务管理器。
+
+</details>
+
+### 从源码构建
+
+准备好 Git、Visual Studio 的“使用 C++ 的桌面开发”工作负载、Rust 1.100 或更高版本的 MSVC 工具链、Node.js 24.22.3+（24.x）或 26.13.1+（26.x）以及 pnpm 12.26.0。首次构建需要联网下载依赖。
+
+在 Windows x64 的 PowerShell 中，从准备存放源码的目录运行以下命令。
+
+```powershell
+git clone --branch win11-task-manager https://github.com/CRFXN5C/Argus.git Argus-Win11
+Set-Location Argus-Win11
+pnpm install --frozen-lockfile
+node scripts/build.mjs
+.\target\release\argus.exe
+```
+
+打开进程页后，按 <kbd>Ctrl</kbd> + <kbd>F</kbd> 输入 `argus.exe`，应能看到 Argus 自身的进程。清空搜索即可恢复列表。
+
+**需要安装版时**，装好 NSIS 3.13，在仓库根目录运行 `node scripts/build.mjs --installer`。生成的 x64 安装包位于 `target/release/bundle/nsis/`。本分支的本地构建未签名，安装需要管理员权限。安装包沿用原版的应用标识，可能覆盖已有安装，应用内更新也可能切回上游版本。
+
+## 更多功能与文档
+
+[使用指南](docs/guide/README.md) · [开发指南](docs/development/README.md) · [设计说明](docs/design/README.md) · [已知问题](docs/known-issues.md) · [隐私说明](PRIVACY.md)
+
+<details>
+<summary>展开查看上游功能演示、系统要求和快捷键</summary>
+
+以下为原项目的功能说明和示意图。当前分支的界面以页首截图为准。
 
 ## ⚡ 与系统任务管理器对比
 
@@ -128,12 +132,6 @@ AI 客户端只能读取数据，不能结束进程或更改设置；命令行�
 
 <sub>受 README 篇幅与图片格式所限，以上演示为依据程序界面重新绘制的简化示意，所示进程与数据均为示例，仅供参考；实际界面与功能以程序为准。在 [官方网站](https://argustask.com/) 可直接在浏览器中交互体验完整界面与功能导览，无需下载安装。</sub>
 
-## 📦 下载
-
-可在 [GitHub Releases](https://github.com/Ray-lea/Argus/releases/latest) 或[官网下载页](https://argustask.com/download/)获取最新版本。
-
-安装版与免安装版的区别、下载校验与更新方法见[安装与更新](docs/start/install.md)。
-
 ## 💻 系统要求
 
 - **操作系统**：Windows 10 22H2（内部版本 19045）及以上版本（含 Windows 11），支持 x64 与 ARM64 架构
@@ -155,53 +153,32 @@ AI 客户端只能读取数据，不能结束进程或更改设置；命令行�
 
 完整按键列表可在“设置 → 快捷键 → 查看快捷键”中查看，更多操作说明请参阅[使用指南](docs/guide/README.md)。
 
-## 📚 文档
+</details>
 
-除仓库内文档外，亦可浏览[在线文档](https://argustask.com/docs/)（含稳定版与开发版）。
+<details>
+<summary>上游项目的其他语言、签名策略和致谢</summary>
 
-| 文档 | 内容概览 |
-| --- | --- |
-| [入门](docs/start/quick-start.md) | 快速入门、Argus 简介、安装与更新、与系统任务管理器的对比 |
-| [使用指南](docs/guide/README.md) | 界面与操作、后台常驻与快捷键、设置说明、硬件数据的来源与限制 |
-| [开发指南](docs/development/README.md) | 开发环境与命令、构建与缓存机制、性能基线与测量方法 |
-| [架构](docs/architecture/README.md) | 系统分层与数据流、技术栈选型、各模块职责 |
-| [设计](docs/design/README.md) | 设计原则、曲线动画实现、窗口外观与材质 |
-| [已知问题](docs/known-issues.md) | 当前版本的已知限制 |
-| [更新日志](changelog/zh-CN.md) | 历次版本的详细变更 |
+以下语言版本和签名策略由上游维护。本分支没有使用上游签名证书。
 
-## 💬 交流与反馈
+<!-- languages:start · node scripts/lang-bar.mjs -->
+<p align="center">
+  <a href="#argus"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/zh-CN-active-dark.svg"><img src="docs/images/languages/zh-CN-active-light.svg" alt="简体中文" height="32"></picture></a>
+  <a href="readme/README.zh-TW.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/zh-TW-inactive-dark.svg"><img src="docs/images/languages/zh-TW-inactive-light.svg" alt="繁體中文" height="32"></picture></a>
+  <a href="readme/README.en.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/en-inactive-dark.svg"><img src="docs/images/languages/en-inactive-light.svg" alt="English" height="32"></picture></a>
+  <a href="readme/README.es.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/es-inactive-dark.svg"><img src="docs/images/languages/es-inactive-light.svg" alt="Español" height="32"></picture></a>
+  <a href="readme/README.de.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/de-inactive-dark.svg"><img src="docs/images/languages/de-inactive-light.svg" alt="Deutsch" height="32"></picture></a>
+  <a href="readme/README.ja.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/ja-inactive-dark.svg"><img src="docs/images/languages/ja-inactive-light.svg" alt="日本語" height="32"></picture></a>
+  <a href="readme/README.ko.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/ko-inactive-dark.svg"><img src="docs/images/languages/ko-inactive-light.svg" alt="한국어" height="32"></picture></a>
+  <br>
+  <a href="readme/README.fr.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/fr-inactive-dark.svg"><img src="docs/images/languages/fr-inactive-light.svg" alt="Français" height="32"></picture></a>
+  <a href="readme/README.ru.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/ru-inactive-dark.svg"><img src="docs/images/languages/ru-inactive-light.svg" alt="Русский" height="32"></picture></a>
+  <a href="readme/README.tr.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/tr-inactive-dark.svg"><img src="docs/images/languages/tr-inactive-light.svg" alt="Türkçe" height="32"></picture></a>
+  <a href="readme/README.pt-BR.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/pt-BR-inactive-dark.svg"><img src="docs/images/languages/pt-BR-inactive-light.svg" alt="Português (Brasil)" height="32"></picture></a>
+  <a href="readme/README.uk.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/uk-inactive-dark.svg"><img src="docs/images/languages/uk-inactive-light.svg" alt="Українська" height="32"></picture></a>
+  <a href="readme/README.ar.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/ar-inactive-dark.svg"><img src="docs/images/languages/ar-inactive-light.svg" alt="العربية" height="32"></picture></a>
+</p>
+<!-- languages:end -->
 
-[![GitHub 讨论区](https://img.shields.io/badge/GitHub-%E8%AE%A8%E8%AE%BA%E5%8C%BA-181717?logo=github&logoColor=white)](https://github.com/Ray-lea/Argus/discussions) [![QQ 群 453803497](https://img.shields.io/badge/QQ%20%E7%BE%A4-453803497-12B7F5?logo=qq&logoColor=white)](https://qm.qq.com/q/97YqJAQRNK) [![Telegram 频道 @argustask](https://img.shields.io/badge/Telegram-%40argustask-26A5E4?logo=telegram&logoColor=white)](https://t.me/argustask)
-
-使用问题可在 [GitHub 讨论区](https://github.com/Ray-lea/Argus/discussions/categories/q-a)提问。也欢迎加入 QQ 群反馈问题、提出建议或交流使用心得，或加入 Telegram 频道获取版本更新与项目动态。也可通过应用内“关于 → 加入 QQ 群”或“关于 → 加入频道”打开。
-
-## 🔧 从源码构建
-
-构建前需准备以下环境：
-
-- Rust `stable-x86_64-pc-windows-msvc` 或 `stable-aarch64-pc-windows-msvc` 工具链（1.100.0 及以上）
-- Node.js 26.13.1 及以上的 26.x 版本（亦支持 24.22.3 及以上的 24.x LTS）与 pnpm 12.26.0
-- Visual Studio Build Tools（勾选“使用 C++ 的桌面开发”工作负载）
-
-在仓库根目录下使用 PowerShell 运行：
-
-```powershell
-.\start.bat           # 开发模式：Rust 与资源文件修改后自动编译并重启，编译失败时保留当前实例
-.\start.bat build     # 发布构建：生成 target\release\argus.exe
-```
-
-代码检查、打包安装程序与清理缓存等更多命令，请参阅[开发指南](docs/development/README.md)。
-
-## 🤝 参与贡献
-
-欢迎提交问题与拉取请求，参与前请先阅读[贡献指南](.github/CONTRIBUTING.md)。安全漏洞请按[安全策略](.github/SECURITY.md)私下报告。
-
-## 🧭 路线图
-
-已发布的变化见[更新日志](changelog/zh-CN.md)，后续计划见[路线图](docs/roadmap.md)。当前工作包括以下两项。
-
-- [ ] **硬件传感器扩展**：基于官方 PawnIO 驱动持续扩大消费级硬件的传感器覆盖范围（当前支持见[硬件支持范围](docs/guide/hardware-data.md)）
-- [ ] **快捷键扩展**：区分左右修饰键，支持仅由修饰键或两个普通键组成的组合
 
 <a id="code-signing-policy"></a>
 
@@ -243,27 +220,7 @@ Argus 构建于以下开源项目之上，谨致谢忱：
 </p>
 <!-- supporters:end -->
 
-## ⭐ Star 趋势与认可
-
-如果 Argus 对日常使用有所帮助，欢迎在 GitHub 上点亮 Star。这是对项目最直接的支持，也能让更多人发现它。
-
-<a href="https://www.star-history.com/#Ray-lea/Argus&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Ray-lea/Argus&type=Date&theme=dark">
-    <img src="https://api.star-history.com/svg?repos=Ray-lea/Argus&type=Date" alt="Argus 的 Star 数量变化">
-  </picture>
-</a>
-
-入选 [GPUI Kit 官方精选应用](https://gpui-kit.com/zh-CN/apps/)，并收录于阮一峰[《科技爱好者周刊》第 422 期](https://www.ruanyifeng.com/blog/2026/12/weekly-issue-422.html)。
-
-<a href="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors?repo_id=1415551131&limit=30" target="_blank" style="display: block" align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=1415551131&limit=30&image_size=auto&color_scheme=dark" width="655" height="auto">
-    <img alt="Active Contributors of Ray-lea/Argus - Last 28 days" src="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=1415551131&limit=30&image_size=auto&color_scheme=light" width="655" height="auto">
-  </picture>
-</a>
-
-<!-- Made with [OSS Insight](https://ossinsight.io/) -->
+</details>
 
 ## 📄 许可证
 
