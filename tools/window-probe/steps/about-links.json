@@ -1,15 +1,19 @@
 {
-  "about": "检查关于页官网与 GitHub 卡片的悬停、深浅主题、最小窗口和大字号布局，并核对单击卡片底部的按钮只打开对应页面、不触发整张卡片。模拟快照不执行打开网页等命令，`inspectLayout.skippedRequest` 记录最近一次被跳过的命令及其参数；各页面的地址由 `commands.rs` 的单元测试覆盖。",
+  "about": "检查分支主页、源码、致谢、文档、构建、提交和许可链接的实际命令与参数，覆盖深浅主题和窄窗口。模拟数据不会启动浏览器。",
   "window": [1240, 900],
   "steps": [
     {"control": {"page": "about", "theme": "dark"}, "wait": 1200, "capture": "dark"},
     {"control": {"hoverAnchor": "about-link-website"}, "wait": 500, "capture": "dark-hover-card"},
-    {"control": {"hoverAnchor": "about-link-website-guide"}, "wait": 600, "capture": "dark-hover-guide"},
-    {"control": {"clickAnchor": "about-link-website-guide"}, "wait": 300, "inspect": "layout", "label": "click-guide", "expect": {"skippedRequest.command": "open_project_page", "skippedRequest.args.page": "guide"}},
-    {"control": {"clickAnchor": "about-link-repository-releases"}, "wait": 300, "inspect": "layout", "label": "click-releases", "expect": {"skippedRequest.command": "open_project_page", "skippedRequest.args.page": "releases"}},
-    {"control": {"clickAnchor": "about-link-repository"}, "wait": 300, "inspect": "layout", "label": "click-card", "expect": {"skippedRequest.command": "open_repository"}},
+    {"control": {"hoverAnchor": "about-link-website-forkGuide"}, "wait": 600, "capture": "dark-hover-guide"},
+    {"control": {"clickAnchor": "about-link-website"}, "wait": 300, "inspect": "layout", "label": "click-forkHome", "expect": {"skippedRequest.command": "open_project_page", "skippedRequest.args.page": "forkHome"}},
+    {"control": {"clickAnchor": "about-link-website-forkGuide"}, "wait": 300, "inspect": "layout", "label": "click-forkGuide", "expect": {"skippedRequest.command": "open_project_page", "skippedRequest.args.page": "forkGuide"}},
+    {"control": {"clickAnchor": "about-link-website-forkBuild"}, "wait": 300, "inspect": "layout", "label": "click-forkBuild", "expect": {"skippedRequest.command": "open_project_page", "skippedRequest.args.page": "forkBuild"}},
+    {"control": {"clickAnchor": "about-link-repository"}, "wait": 300, "inspect": "layout", "label": "click-forkCode", "expect": {"skippedRequest.command": "open_project_page", "skippedRequest.args.page": "forkCode"}},
+    {"control": {"clickAnchor": "about-link-repository-forkCommits"}, "wait": 300, "inspect": "layout", "label": "click-forkCommits", "expect": {"skippedRequest.command": "open_project_page", "skippedRequest.args.page": "forkCommits"}},
+    {"control": {"clickAnchor": "about-link-repository-forkLicense"}, "wait": 300, "inspect": "layout", "label": "click-forkLicense", "expect": {"skippedRequest.command": "open_project_page", "skippedRequest.args.page": "forkLicense"}},
+    {"control": {"clickAnchor": "upstream-project"}, "wait": 300, "inspect": "layout", "label": "click-upstreamArgus", "expect": {"skippedRequest.command": "open_project_page", "skippedRequest.args.page": "upstreamArgus"}},
     {"control": {"theme": "light"}, "wait": 800, "capture": "light"},
-    {"control": {"hoverAnchor": "about-link-repository-issues"}, "wait": 600, "capture": "light-hover-issues"},
+    {"control": {"hoverAnchor": "about-link-repository-forkCommits"}, "wait": 600, "capture": "light-hover-issues"},
     {"probe": "size 640 600", "wait": 800, "capture": "light-narrow"},
     {"control": {"theme": "dark", "preference": {"uiScale": 150, "fontSize": 20}}, "probe": "size 1100 800", "wait": 900, "capture": "dark-large"}
   ]

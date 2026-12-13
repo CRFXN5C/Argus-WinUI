@@ -562,17 +562,19 @@
     "support": "プロジェクトとサポート",
     "links": {
       "website": {
-        "title": "Argus ウェブサイト",
-        "download": "ダウンロード",
-        "guide": "使い方",
-        "changelog": "更新履歴"
+        "title": "プロジェクト",
+        "forkGuide": "使い方",
+        "forkBuild": "ビルド手順"
       },
       "repository": {
         "title": "GitHub リポジトリ",
-        "issues": "問題を報告",
-        "discussions": "ディスカッション",
-        "releases": "リリース"
+        "forkCommits": "変更履歴",
+        "forkLicense": "ライセンス"
       }
+    },
+    "credits": {
+      "title": "謝辞",
+      "desc": "Argus を公開し、保守を続ける原作者の Ray-lea 氏と貢献者の皆様に感謝します。FXN5C はその成果を基に Windows 11 風の UI を設計しました。"
     },
     "onboarding": {
       "title": "初回設定ガイド",

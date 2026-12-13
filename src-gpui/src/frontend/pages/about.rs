@@ -19,15 +19,11 @@ const MARK: f32 = 40.;
 
 /// The pages each link card leads to besides its own address, with their
 /// icons: what was there is reached in one step (`commands::project_page`).
-const WEBSITE_PAGES: [(&str, &str); 3] = [
-    ("download", "DownloadIcon"),
-    ("guide", "GuideIcon"),
-    ("changelog", "NotesIcon"),
-];
-const REPOSITORY_PAGES: [(&str, &str); 3] = [
-    ("issues", "IssueIcon"),
-    ("discussions", "DiscussionIcon"),
-    ("releases", "ReleaseIcon"),
+const WEBSITE_PAGES: [(&str, &str); 2] =
+    [("forkGuide", "GuideIcon"), ("forkBuild", "DownloadIcon")];
+const REPOSITORY_PAGES: [(&str, &str); 2] = [
+    ("forkCommits", "NotesIcon"),
+    ("forkLicense", "DocumentIcon"),
 ];
 
 /// A link card's parts drawn for how far into its hover and press it is:
@@ -133,10 +129,7 @@ impl Desktop {
     /// The app and this build, then where to find help.
     fn about_overview(&mut self, narrow: bool, cx: &mut Context<Self>) -> AnyElement {
         let p = self.nav.palette;
-        let manifest = argus_app::config::manifest();
         let connected = self.held.privilege.get().is_some_and(service_connected);
-        let group = text(&manifest["community"], "group").to_owned();
-        let channel = text(&manifest["community"], "channel").to_owned();
         let line = |text: String| {
             div()
                 .mt(px(2.))
@@ -243,6 +236,37 @@ impl Desktop {
         let mut cards = Vec::new();
         cards.push(
             self.setting_text(
+                "upstream-credit",
+                "GithubIcon",
+                "settings.about.credits.title",
+                "settings.about.credits.desc",
+                vec![
+                    self.btn("upstream-project", "Ray-lea/Argus", None, Tone::Plain)
+                        .when(self.options.test, |button| {
+                            button.child(layout::anchor_probe(
+                                "upstream-project",
+                                self.nav.anchors.clone(),
+                            ))
+                        })
+                        .role(Role::Link)
+                        .on_click(cx.listener(|this, _, window, cx| {
+                            this.request(
+                                crate::app_command::AppCommand::OpenProjectPage {
+                                    page: "upstreamArgus".into(),
+                                },
+                                None,
+                                crate::app_command::RequestMeta::default(),
+                                window,
+                                cx,
+                            )
+                        }))
+                        .into_any_element(),
+                ],
+            )
+            .element,
+        );
+        cards.push(
+            self.setting_text(
                 "diagnostics",
                 "DocumentIcon",
                 "settings.about.diagnostics.title",
@@ -277,93 +301,6 @@ impl Desktop {
             )
             .element,
         );
-        let copy_group = group.clone();
-        cards.push(self.setting(
-            "community",
-            self.glyph("ChatIcon"),
-            label("settings.about.community.title"),
-            Some(tr!("settings.about.community.desc", group = group).into_any_element()),
-            None,
-            vec![
-                self.btn(
-                    "copy-community",
-                    label("settings.about.community.copy"),
-                    None,
-                    Tone::Plain,
-                )
-                .on_click(cx.listener(move |this, _, _, cx| {
-                    cx.write_to_clipboard(ClipboardItem::new_string(copy_group.clone()));
-                    this.notify_toast_for(
-                        ToastKind::Success,
-                        tr!(
-                            "actions.copied",
-                            what = label("settings.about.community.number")
-                        ),
-                        1800,
-                    );
-                    cx.notify();
-                }))
-                .into_any_element(),
-                self.btn(
-                    "community",
-                    label("settings.about.community.join"),
-                    None,
-                    Tone::Accent,
-                )
-                .on_click(cx.listener(|this, _, window, cx| {
-                    this.request(
-                        crate::app_command::AppCommand::OpenCommunity,
-                        None,
-                        crate::app_command::RequestMeta::default(),
-                        window,
-                        cx,
-                    )
-                }))
-                .into_any_element(),
-            ],
-        ));
-        let channel_address = channel.trim_start_matches("https://").to_owned();
-        cards.push(self.setting(
-            "channel",
-            self.glyph("ChannelIcon"),
-            label("settings.about.channel.title"),
-            Some(tr!("settings.about.channel.desc", channel = channel_address).into_any_element()),
-            None,
-            vec![
-                self.btn(
-                    "copy-channel",
-                    label("settings.about.channel.copy"),
-                    None,
-                    Tone::Plain,
-                )
-                .on_click(cx.listener(move |this, _, _, cx| {
-                    cx.write_to_clipboard(ClipboardItem::new_string(channel.clone()));
-                    this.notify_toast_for(
-                        ToastKind::Success,
-                        tr!("actions.copied", what = label("settings.about.channel.link")),
-                        1800,
-                    );
-                    cx.notify();
-                }))
-                .into_any_element(),
-                self.btn(
-                    "channel",
-                    label("settings.about.channel.join"),
-                    None,
-                    Tone::Accent,
-                )
-                .on_click(cx.listener(|this, _, window, cx| {
-                    this.request(
-                        crate::app_command::AppCommand::OpenChannel,
-                        None,
-                        crate::app_command::RequestMeta::default(),
-                        window,
-                        cx,
-                    )
-                }))
-                .into_any_element(),
-            ],
-        ));
         cards.push(
             self.setting_text(
                 "onboarding",
@@ -453,13 +390,7 @@ impl Desktop {
     /// along its foot opens the pages most visits are for.
     fn project_links(&mut self, narrow: bool, cx: &mut Context<Self>) -> AnyElement {
         let p = self.nav.palette;
-        let manifest = argus_app::config::manifest();
-        let address = |url: &str| {
-            url.trim_start_matches("https://")
-                .trim_end_matches('/')
-                .to_owned()
-        };
-        let website = text(manifest, "homepage");
+        let branch = argus_app::commands::FORK_BRANCH;
         let website_mark = widgets::logo(MARK).into_any_element();
         let repository_mark = div()
             .size(px(MARK))
@@ -485,18 +416,22 @@ impl Desktop {
             .child(self.project_link(
                 "website",
                 website_mark,
-                address(website),
+                "CRFXN5C / Argus".to_owned(),
                 p.accent,
-                || crate::app_command::AppCommand::OpenHomepage,
+                || crate::app_command::AppCommand::OpenProjectPage {
+                    page: "forkHome".into(),
+                },
                 &WEBSITE_PAGES,
                 cx,
             ))
             .child(self.project_link(
                 "repository",
                 repository_mark,
-                address(crate::updater::REPO),
+                branch.rsplit('/').next().unwrap_or(branch).to_owned(),
                 p.ink,
-                || crate::app_command::AppCommand::OpenRepository,
+                || crate::app_command::AppCommand::OpenProjectPage {
+                    page: "forkCode".into(),
+                },
                 &REPOSITORY_PAGES,
                 cx,
             ))

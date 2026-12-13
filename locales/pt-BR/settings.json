@@ -584,17 +584,19 @@
     "support": "Projeto e suporte",
     "links": {
       "website": {
-        "title": "Site do Argus",
-        "download": "Download",
-        "guide": "Guia do usuário",
-        "changelog": "Registro de alterações"
+        "title": "Página do projeto",
+        "forkGuide": "Guia do usuário",
+        "forkBuild": "Compilar"
       },
       "repository": {
         "title": "Repositório no GitHub",
-        "issues": "Problemas",
-        "discussions": "Discussões",
-        "releases": "Lançamentos"
+        "forkCommits": "Commits",
+        "forkLicense": "Licença"
       }
+    },
+    "credits": {
+      "title": "Agradecimentos",
+      "desc": "Agradecemos a Ray-lea e a todos os colaboradores do Argus por compartilhar e manter o projeto. FXN5C criou esta interface no estilo do Windows 11 com base nesse trabalho."
     },
     "onboarding": {
       "title": "Guia de boas-vindas",

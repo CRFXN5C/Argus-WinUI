@@ -605,17 +605,19 @@
     "support": "المشروع والدعم",
     "links": {
       "website": {
-        "title": "موقع Argus",
-        "download": "التنزيل",
-        "guide": "دليل المستخدم",
-        "changelog": "سجل التغييرات"
+        "title": "صفحة المشروع",
+        "forkGuide": "دليل المستخدم",
+        "forkBuild": "البناء"
       },
       "repository": {
         "title": "مستودع GitHub",
-        "issues": "المشكلات",
-        "discussions": "المناقشات",
-        "releases": "الإصدارات"
+        "forkCommits": "التغييرات",
+        "forkLicense": "الترخيص"
       }
+    },
+    "credits": {
+      "title": "شكر وتقدير",
+      "desc": "شكرًا للمؤلف الأصلي Ray-lea ولكل المساهمين في Argus على إتاحة الشفرة وصيانتها. صمّم FXN5C هذه الواجهة بأسلوب Windows 11 اعتمادًا على عملهم."
     },
     "onboarding": {
       "title": "دليل الترحيب",

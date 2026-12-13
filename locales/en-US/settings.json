@@ -577,17 +577,19 @@
     "support": "Project and support",
     "links": {
       "website": {
-        "title": "Argus website",
-        "download": "Download",
-        "guide": "User guide",
-        "changelog": "Changelog"
+        "title": "Project home",
+        "forkGuide": "User guide",
+        "forkBuild": "Build"
       },
       "repository": {
         "title": "GitHub repository",
-        "issues": "Issues",
-        "discussions": "Discussions",
-        "releases": "Releases"
+        "forkCommits": "Commits",
+        "forkLicense": "License"
       }
+    },
+    "credits": {
+      "title": "Acknowledgments",
+      "desc": "Thank you to Ray-lea, the original author, and all Argus contributors for sharing and maintaining the code. FXN5C built this Windows 11 interface on their work."
     },
     "onboarding": {
       "title": "Welcome guide",

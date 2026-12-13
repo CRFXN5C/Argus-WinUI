@@ -584,17 +584,19 @@
     "support": "פרויקט ותמיכה",
     "links": {
       "website": {
-        "title": "אתר Argus",
-        "download": "הורדה",
-        "guide": "מדריך למשתמש",
-        "changelog": "יומן שינויים"
+        "title": "דף הפרויקט",
+        "forkGuide": "מדריך למשתמש",
+        "forkBuild": "בנייה"
       },
       "repository": {
         "title": "מאגר GitHub",
-        "issues": "בעיות",
-        "discussions": "דיונים",
-        "releases": "גרסאות"
+        "forkCommits": "שינויים",
+        "forkLicense": "רישיון"
       }
+    },
+    "credits": {
+      "title": "תודות",
+      "desc": "תודה ל־Ray-lea ולכל התורמים ל־Argus על שיתוף הקוד ותחזוקת הפרויקט. על בסיס עבודתם עיצב FXN5C את הממשק בסגנון Windows 11."
     },
     "onboarding": {
       "title": "מדריך פתיחה",

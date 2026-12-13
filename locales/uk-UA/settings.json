@@ -591,17 +591,19 @@
     "support": "Проєкт і підтримка",
     "links": {
       "website": {
-        "title": "Вебсайт Argus",
-        "download": "Завантажити",
-        "guide": "Посібник користувача",
-        "changelog": "Журнал змін"
+        "title": "Про проєкт",
+        "forkGuide": "Посібник користувача",
+        "forkBuild": "Збірка"
       },
       "repository": {
         "title": "Репозиторій GitHub",
-        "issues": "Повідомлення про проблеми",
-        "discussions": "Обговорення",
-        "releases": "Випуски"
+        "forkCommits": "Коміти",
+        "forkLicense": "Ліцензія"
       }
+    },
+    "credits": {
+      "title": "Подяки",
+      "desc": "Дякуємо автору Ray-lea та всім учасникам Argus за відкритий код і підтримку проєкту. На цій основі FXN5C створив інтерфейс у стилі Windows 11."
     },
     "onboarding": {
       "title": "Посібник першого запуску",

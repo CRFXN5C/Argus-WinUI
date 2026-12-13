@@ -577,17 +577,19 @@
     "support": "Projekt und Support",
     "links": {
       "website": {
-        "title": "Argus-Website",
-        "download": "Download",
-        "guide": "Handbuch",
-        "changelog": "Änderungen"
+        "title": "Projektseite",
+        "forkGuide": "Handbuch",
+        "forkBuild": "Kompilieren"
       },
       "repository": {
         "title": "GitHub-Repository",
-        "issues": "Probleme melden",
-        "discussions": "Diskussionen",
-        "releases": "Versionen"
+        "forkCommits": "Commits",
+        "forkLicense": "Lizenz"
       }
+    },
+    "credits": {
+      "title": "Dank",
+      "desc": "Vielen Dank an Ray-lea und alle Mitwirkenden für die Entwicklung und Pflege von Argus. Die Windows-11-Oberfläche von FXN5C baut darauf auf."
     },
     "onboarding": {
       "title": "Einführung",

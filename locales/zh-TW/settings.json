@@ -534,17 +534,19 @@
     "support": "專案與支援",
     "links": {
       "website": {
-        "title": "Argus 官網",
-        "download": "下載",
-        "guide": "使用指南",
-        "changelog": "更新記錄"
+        "title": "專案首頁",
+        "forkGuide": "使用指南",
+        "forkBuild": "建置說明"
       },
       "repository": {
         "title": "GitHub 存放庫",
-        "issues": "問題回報",
-        "discussions": "討論區",
-        "releases": "發行版本"
+        "forkCommits": "提交紀錄",
+        "forkLicense": "授權條款"
       }
+    },
+    "credits": {
+      "title": "致謝",
+      "desc": "感謝原作者 Ray-lea 和所有 Argus 貢獻者開放原始碼並持續維護專案。FXN5C 在此基礎上重新設計了 Windows 11 風格的介面。"
     },
     "onboarding": {
       "title": "首次啟動導覽",

@@ -577,17 +577,19 @@
     "support": "Proje ve destek",
     "links": {
       "website": {
-        "title": "Argus web sitesi",
-        "download": "İndir",
-        "guide": "Kullanım kılavuzu",
-        "changelog": "Değişiklik günlüğü"
+        "title": "Proje sayfası",
+        "forkGuide": "Kullanım kılavuzu",
+        "forkBuild": "Derleme"
       },
       "repository": {
         "title": "GitHub deposu",
-        "issues": "Sorunlar",
-        "discussions": "Tartışmalar",
-        "releases": "Sürümler"
+        "forkCommits": "Değişiklikler",
+        "forkLicense": "Lisans"
       }
+    },
+    "credits": {
+      "title": "Teşekkürler",
+      "desc": "Argus kaynak kodunu paylaşan ve projeyi sürdüren Ray-lea ve tüm katkıda bulunanlara teşekkür ederiz. FXN5C bu çalışmayı temel alarak Windows 11 tarzı arayüzü tasarladı."
     },
     "onboarding": {
       "title": "Karşılama rehberi",

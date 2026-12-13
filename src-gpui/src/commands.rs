@@ -736,6 +736,38 @@ mod tests {
     }
 
     #[test]
+    fn fork_links_are_fixed_and_keep_credit_separate() {
+        let page = |name| {
+            app_commands::project_page(
+                "https://example.org",
+                updater::REPO,
+                argus_core::i18n::Locale::ZhCn,
+                name,
+            )
+        };
+        for name in [
+            "forkHome",
+            "forkCode",
+            "forkGuide",
+            "forkBuild",
+            "forkLicense",
+            "forkCommits",
+        ] {
+            assert!(
+                page(name)
+                    .unwrap()
+                    .starts_with("https://github.com/CRFXN5C/Argus/")
+            );
+        }
+        assert_eq!(
+            page("upstreamArgus").as_deref(),
+            Some("https://github.com/Ray-lea/Argus")
+        );
+        assert_eq!(page("https://example.org"), None);
+        assert_eq!(page("forkHome/../../other"), None);
+    }
+
+    #[test]
     fn the_link_cards_open_only_their_own_pages() {
         use argus_core::i18n::Locale;
         let page = |locale, name| {
