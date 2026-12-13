@@ -118,8 +118,8 @@
   "portable": {
     "title": "Bu, taşınabilir sürüm",
     "body": "Uygulama içi güncellemesi, Başlat menüsü kısayolu veya kaldırma girdisi yoktur ve ayrıcalıklı hizmeti ya da Görev Yöneticisi değiştirmesini Argus ile birlikte güncellemez. Günlük kullanım için yüklü sürüm önerilir; mevcut ayarlar ve geçmiş korunur.",
-    "website": "Web sitesinden indir",
-    "github": "GitHub'dan indir"
+    "website": "Proje sayfası",
+    "github": "GitHub Releases"
   },
   "pickWindow": {
     "label": "Pencerenin işlemini bul",

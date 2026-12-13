@@ -756,7 +756,7 @@ mod tests {
             assert!(
                 page(name)
                     .unwrap()
-                    .starts_with("https://github.com/CRFXN5C/Argus/")
+                    .starts_with("https://github.com/CRFXN5C/Argus-WinUI/")
             );
         }
         assert_eq!(

@@ -109,7 +109,7 @@ test("signed in-app notes carry every finished translation and leave drafts out"
   assert.equal(notes.releases[0].translations["de-DE"], "### Fehlerbehebungen\n\n- Beispielhafte Änderung.");
 });
 
-test("manifest includes both x64 and arm64 platforms when --arm64 is supplied", async t => {
+test("manifest pins both x64 and arm64 to the fork even with another GITHUB_REPOSITORY", async t => {
   const f = await fixture(t, "1.2.3");
   await writeFile(join(f.root, "Argus_1.2.3_x64-setup.exe.sig"), "sig-x64\n");
   await writeFile(join(f.root, "Argus_1.2.3_arm64-setup.exe.sig"), "sig-arm64\n");
@@ -125,7 +125,7 @@ test("manifest includes both x64 and arm64 platforms when --arm64 is supplied", 
     ),
   );
   assert.equal(out.platforms["windows-x86_64-nsis"].signature, "sig-x64");
-  assert.equal(out.platforms["windows-x86_64"].url, "https://github.com/fixture/argus/releases/download/v1.2.3/Argus_1.2.3_x64-setup.exe");
+  assert.equal(out.platforms["windows-x86_64"].url, "https://github.com/CRFXN5C/Argus-WinUI/releases/download/v1.2.3/Argus_1.2.3_x64-setup.exe");
   assert.equal(out.platforms["windows-aarch64-nsis"].signature, "sig-arm64");
-  assert.equal(out.platforms["windows-aarch64"].url, "https://github.com/fixture/argus/releases/download/v1.2.3/Argus_1.2.3_arm64-setup.exe");
+  assert.equal(out.platforms["windows-aarch64"].url, "https://github.com/CRFXN5C/Argus-WinUI/releases/download/v1.2.3/Argus_1.2.3_arm64-setup.exe");
 });

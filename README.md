@@ -31,7 +31,7 @@
 <details>
 <summary>交给 AI 助手构建和验证</summary>
 
-> 请在有 PowerShell、Git 和编译环境的 Windows x64 电脑上，按本页和 AGENTS.md 构建 https://github.com/CRFXN5C/Argus 的 win11-task-manager 分支，用普通权限启动免安装版，验证左侧导航、按 PID 搜索和新任务弹窗，以后从本地 target/release/argus.exe 启动，保留系统任务管理器。
+> 请在有 PowerShell、Git 和编译环境的 Windows x64 电脑上，按本页和 AGENTS.md 构建 https://github.com/CRFXN5C/Argus-WinUI 的 win11-task-manager 分支，用普通权限启动免安装版，验证左侧导航、按 PID 搜索和新任务弹窗，以后从本地 target/release/argus.exe 启动，保留系统任务管理器。
 
 </details>
 
@@ -42,8 +42,8 @@
 在 Windows x64 的 PowerShell 中，从准备存放源码的目录运行以下命令。
 
 ```powershell
-git clone --branch win11-task-manager https://github.com/CRFXN5C/Argus.git Argus-Win11
-Set-Location Argus-Win11
+git clone --branch win11-task-manager https://github.com/CRFXN5C/Argus-WinUI.git Argus-WinUI
+Set-Location Argus-WinUI
 pnpm install --frozen-lockfile
 node scripts/build.mjs
 .\target\release\argus.exe
@@ -51,7 +51,13 @@ node scripts/build.mjs
 
 打开进程页后，按 <kbd>Ctrl</kbd> + <kbd>F</kbd> 输入 `argus.exe`，应能看到 Argus-WinUI by FXN5C 自身的进程。清空搜索即可恢复列表。
 
-**需要安装版时**，装好 NSIS 3.13，在仓库根目录运行 `node scripts/build.mjs --installer`。生成的 x64 安装包位于 `target/release/bundle/nsis/`。本分支的本地构建未签名，安装需要管理员权限。安装包沿用原版的应用标识，可能覆盖已有安装，应用内更新也可能切回上游版本。
+**需要安装版时**，装好 NSIS 3.13，在仓库根目录运行 `node scripts/build.mjs --installer`。生成的 x64 安装包位于 `target/release/bundle/nsis/`。本分支的本地构建未签名，安装需要管理员权限。安装包沿用原版的应用标识，可能覆盖已有安装，检查更新只使用 [CRFXN5C/Argus-WinUI Releases](https://github.com/CRFXN5C/Argus-WinUI/releases)。
+
+### 应用内更新
+
+稳定版和测试版分别读取本仓库最新正式发行版中的 `latest.json` 和 `beta.json`。自动线路优先直连 GitHub，网络失败时可通过加速代理请求同一仓库。没有公开发行版时，程序不会从原作者仓库下载更新。旧版缓存不会用于此分支。
+
+安装版只接受签名和版本校验通过的安装包。直接上传 EXE 不会启用自动安装。目前保留原有签名校验，尚未配置本分支独立的发布签名。免安装版可从本仓库的发行页手动下载。
 
 ## 更多功能与文档
 

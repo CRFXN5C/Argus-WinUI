@@ -1358,7 +1358,7 @@ pub fn homepage() -> &'static str {
 }
 
 /// Public destinations for this edition only. Keep update feeds independent.
-pub const FORK_BRANCH: &str = "https://github.com/CRFXN5C/Argus/tree/win11-task-manager";
+pub const FORK_BRANCH: &str = "https://github.com/CRFXN5C/Argus-WinUI/tree/win11-task-manager";
 
 /// The address of one of the pages the About page's link cards lead to, by
 /// the name the interface gives it; `None` for any other name, so the
@@ -1374,8 +1374,12 @@ pub fn project_page(
         "forkCode" => FORK_BRANCH.to_owned(),
         "forkBuild" => format!("{FORK_BRANCH}#%E4%BB%8E%E6%BA%90%E7%A0%81%E6%9E%84%E5%BB%BA"),
         "forkGuide" => format!("{FORK_BRANCH}/docs/guide"),
-        "forkCommits" => "https://github.com/CRFXN5C/Argus/commits/win11-task-manager/".into(),
-        "forkLicense" => "https://github.com/CRFXN5C/Argus/blob/win11-task-manager/LICENSE".into(),
+        "forkCommits" => {
+            "https://github.com/CRFXN5C/Argus-WinUI/commits/win11-task-manager/".into()
+        }
+        "forkLicense" => {
+            "https://github.com/CRFXN5C/Argus-WinUI/blob/win11-task-manager/LICENSE".into()
+        }
         "upstreamArgus" => "https://github.com/Ray-lea/Argus".into(),
         "download" => website_page(homepage, locale, "/download/"),
         "changelog" => website_page(homepage, locale, "/changelog/"),

@@ -119,8 +119,8 @@
   "portable": {
     "title": "Esta é a versão portátil",
     "body": "Ela não possui atualizações no aplicativo, atalho no menu Iniciar nem entrada de desinstalação, e não atualiza o serviço privilegiado nem a substituição do Gerenciador de Tarefas junto com o Argus. A versão instalada é recomendada para o uso diário; as configurações e o histórico atuais serão mantidos.",
-    "website": "Baixar pelo site",
-    "github": "Baixar pelo GitHub"
+    "website": "Página do projeto",
+    "github": "GitHub Releases"
   },
   "pickWindow": {
     "label": "Localizar processo da janela",

@@ -7,6 +7,10 @@ use serde_json::Value;
 use std::{fmt, time::Duration};
 use url::Url;
 
+/// Release origin of this fork, independent of the upstream project links.
+pub(crate) const REPO: &str = "https://github.com/CRFXN5C/Argus-WinUI";
+const RELEASES_API: &str = "https://api.github.com/repos/CRFXN5C/Argus-WinUI/releases?per_page=1";
+
 // Both x64 and ARM64 release installers fit comfortably below 512 MiB.
 const MAX_INSTALLER_BYTES: usize = 512 * 1024 * 1024;
 
@@ -76,10 +80,37 @@ impl PlatformEntry {
         })
     }
 }
+fn permitted_redirect(next: &Url, first: &Url) -> bool {
+    if next.scheme() != "https"
+        || next.port().is_some()
+        || !next.username().is_empty()
+        || next.password().is_some()
+    {
+        return false;
+    }
+    match next.host_str() {
+        Some("github.com") => next.path().starts_with("/CRFXN5C/Argus-WinUI/releases/"),
+        Some("release-assets.githubusercontent.com" | "objects.githubusercontent.com") => true,
+        _ => next.origin() == first.origin(),
+    }
+}
+
 fn client(timeout: Duration) -> Result<reqwest::Client, Error> {
     // Feeds and installers are https; a redirect must not drop to plain http.
     Ok(reqwest::Client::builder()
         .https_only(true)
+        .redirect(reqwest::redirect::Policy::custom(|attempt| {
+            if attempt.previous().len() < 10
+                && attempt
+                    .previous()
+                    .first()
+                    .is_some_and(|first| permitted_redirect(attempt.url(), first))
+            {
+                attempt.follow()
+            } else {
+                attempt.error("unexpected update redirect")
+            }
+        }))
         .timeout(timeout)
         .user_agent(concat!("Argus/", env!("CARGO_PKG_VERSION")))
         .build()?)
@@ -92,11 +123,37 @@ pub async fn check(
     timeout: Duration,
     prereleases: bool,
 ) -> Result<Option<Update>, Error> {
-    let response = client(timeout)?.get(endpoint).send().await?;
-    if response.status() == reqwest::StatusCode::NO_CONTENT {
-        return Ok(None);
+    let direct = endpoint
+        .as_str()
+        .starts_with(&format!("{}/releases/latest/download/", REPO));
+    let http = client(timeout)?;
+    let response = http.get(endpoint).send().await?;
+    // An empty repository has no latest release. Never hide a missing feed
+    // on a published release, or turn an API/network failure into success.
+    if direct
+        && matches!(
+            response.status(),
+            reqwest::StatusCode::NOT_FOUND | reqwest::StatusCode::NO_CONTENT
+        )
+    {
+        let listing = http.get(RELEASES_API).send().await?.error_for_status()?;
+        if empty_release_list(read_json(listing).await?) {
+            return Ok(None);
+        }
     }
-    let response = response.error_for_status()?;
+    if response.status() == reqwest::StatusCode::NO_CONTENT {
+        return Err(Error::ReleaseNotFound);
+    }
+    let raw = read_json(response.error_for_status()?).await?;
+    let installed = semver::Version::parse(env!("CARGO_PKG_VERSION")).expect("package version");
+    parse_release(raw, keys, &installed, prereleases)
+}
+
+fn empty_release_list(value: Value) -> bool {
+    value.as_array().is_some_and(Vec::is_empty)
+}
+
+async fn read_json(response: reqwest::Response) -> Result<Value, Error> {
     if response
         .content_length()
         .is_some_and(|n| n > 2 * 1024 * 1024)
@@ -112,10 +169,39 @@ pub async fn check(
         }
         bytes.extend_from_slice(&chunk);
     }
-    let raw: Value = serde_json::from_slice(&bytes).map_err(|_| Error::ReleaseNotFound)?;
-    let installed = semver::Version::parse(env!("CARGO_PKG_VERSION")).expect("package version");
-    parse_release(raw, keys, &installed, prereleases)
+    serde_json::from_slice(&bytes).map_err(|_| Error::ReleaseNotFound)
 }
+
+#[test]
+fn only_an_empty_release_array_means_unpublished() {
+    assert!(empty_release_list(serde_json::json!([])));
+    assert!(!empty_release_list(
+        serde_json::json!([{"tag_name":"v1.0.0"}])
+    ));
+    assert!(!empty_release_list(
+        serde_json::json!({"message":"Not Found"})
+    ));
+    let root = Url::parse(REPO).unwrap();
+    for (url, expected) in [
+        (
+            "https://github.com/CRFXN5C/Argus-WinUI/releases/download/v1.0.0/latest.json",
+            true,
+        ),
+        ("https://release-assets.githubusercontent.com/asset", true),
+        (
+            "https://github.com/Ray-lea/Argus/releases/download/v1.0.0/latest.json",
+            false,
+        ),
+        ("https://dl.argustask.com/v1.0.0/asset", false),
+        ("http://github.com/CRFXN5C/Argus-WinUI/releases/foo", false),
+    ] {
+        assert_eq!(
+            permitted_redirect(&Url::parse(url).unwrap(), &root),
+            expected
+        );
+    }
+}
+
 fn parse_release(
     raw: Value,
     keys: &TrustedKeys,

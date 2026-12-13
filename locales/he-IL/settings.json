@@ -525,7 +525,7 @@
       "downloadedOf": "הורדו {received} מתוך {total} מ-{source}.",
       "checked": "בדיקה אחרונה: {time}.",
       "checkedFrom": "בדיקה אחרונה: {time}, מ-{source}.",
-      "source": "העדכונים מגיעים מ-GitHub Releases או מאתר המראה הרשמי של Argus. Argus מאמת את חתימת תוכנית ההתקנה לפני ההתקנה."
+      "source": "GitHub Releases · CRFXN5C/Argus-WinUI"
     },
     "restart": "הפעל מחדש ועדכן",
     "download": "הורד",
@@ -548,13 +548,13 @@
     "route": {
       "label": "מקור ההורדה",
       "desc": "שרתי Proxy של GitHub מופעלים על ידי צדדים שלישיים ויכולים לראות את כתובת ה-IP של מחשב זה ואת הקבצים שהוא מוריד. תוכניות התקנה חייבות לעבור בדיקות חתימה וגרסה.",
-      "auto": "אוטומטי (GitHub, אתר המראה הרשמי, ולאחר מכן שרתי Proxy)",
+      "auto": "אוטומטי (GitHub ואז שרתי פרוקסי)",
       "direct": "GitHub בלבד",
       "proxy": "Proxy של GitHub בלבד"
     },
     "proxy": {
       "label": "Proxy של GitHub",
-      "fallback": "אם GitHub ואתר המראה הרשמי אינם זמינים, Argus ינסה את שרת ה-Proxy הזה, ולאחר מכן את שרתי ה-Proxy המובנים האחרים.",
+      "fallback": "אם GitHub אינו זמין, ייעשה ניסיון דרך שרת זה ואז דרך שאר שרתי הפרוקסי המובנים.",
       "only": "כל בקשות העדכון עוברות דרך שרת Proxy זה.",
       "custom": "מותאם אישית…"
     },

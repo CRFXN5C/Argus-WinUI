@@ -62,10 +62,10 @@ pub fn open_repository() -> Result<(), String> {
     app_commands::open_repository(&HostShellPort(None), updater::REPO)
 }
 
-/// Opens the website's download page in the interface language: where a
+/// Opens this fork’s project and build instructions, where a
 /// portable copy is sent for the installer.
 pub fn open_download_page() -> Result<(), String> {
-    app_commands::open_download_page(&HostShellPort(None))
+    open_project_page("forkHome".into())
 }
 
 /// Opens one of the project's pages named by `argus_app::commands::project_page`.
@@ -82,5 +82,5 @@ pub fn open_help(help: crate::help::Help) -> Result<(), String> {
 
 /// Opens the newest release on GitHub, with the installer among its files.
 pub fn open_latest_release() -> Result<(), String> {
-    app_commands::open_latest_release(&HostShellPort(None), updater::REPO)
+    crate::shell::open_url(&format!("{}/releases", updater::REPO))
 }

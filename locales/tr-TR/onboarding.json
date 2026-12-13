@@ -15,8 +15,8 @@
     "shortcuts": "Başlat menüsü kısayolu veya kaldırma girdisi yok",
     "service": "Ayrıcalıklı hizmet ve Görev Yöneticisi değiştirmesi otomatik olarak güncellenmez",
     "advice": "Günlük kullanım için yüklü sürüm önerilir.",
-    "website": "Web sitesinden indir",
-    "github": "GitHub'dan indir"
+    "website": "Proje sayfası",
+    "github": "GitHub Releases"
   },
   "display": {
     "title": "Görünüm ve yenileme",

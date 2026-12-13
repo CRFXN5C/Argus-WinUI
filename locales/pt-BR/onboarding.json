@@ -15,8 +15,8 @@
     "shortcuts": "Sem atalho no menu Iniciar nem entrada de desinstalação",
     "service": "O serviço privilegiado e a substituição do Gerenciador de Tarefas não são atualizados automaticamente",
     "advice": "A versão instalada é recomendada para uso diário.",
-    "website": "Baixar pelo site",
-    "github": "Baixar pelo GitHub"
+    "website": "Página do projeto",
+    "github": "GitHub Releases"
   },
   "display": {
     "title": "Exibição e atualização",

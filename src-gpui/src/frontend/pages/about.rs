@@ -417,7 +417,7 @@ impl Desktop {
             .child(self.project_link(
                 "website",
                 website_mark,
-                "CRFXN5C / Argus".to_owned(),
+                "CRFXN5C / Argus-WinUI".to_owned(),
                 p.accent,
                 || crate::app_command::AppCommand::OpenProjectPage {
                     page: "forkHome".into(),

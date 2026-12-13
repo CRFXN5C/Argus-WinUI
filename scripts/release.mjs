@@ -889,7 +889,7 @@ function cmdManifest(rawArgs) {
       ),
     );
   if (!readNotes(version)) fail(noEntry(version));
-  const repo = publicRepo() ?? fail(t("找不到 GitHub 仓库地址", "GitHub repository address not found"));
+  const repo = "https://github.com/CRFXN5C/Argus-WinUI";
   // Releases built with post-quantum keys carry their signature beside the minisign one.
   const pq = pqConfig().keys.length > 0;
   const assetFor = (file, sig, expectedSuffix) => {

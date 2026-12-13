@@ -15,8 +15,8 @@
     "shortcuts": "시작 메뉴 바로 가기와 제거 항목이 없습니다",
     "service": "특권 서비스와 작업 관리자 대체 설정은 새 버전에 맞춰 자동으로 업데이트되지 않습니다",
     "advice": "평소에는 설치 버전 사용을 권장합니다.",
-    "website": "공식 웹 사이트에서 다운로드",
-    "github": "GitHub에서 다운로드"
+    "website": "프로젝트 홈",
+    "github": "GitHub Releases"
   },
   "display": {
     "title": "표시 및 새로 고침",

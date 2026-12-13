@@ -96,6 +96,14 @@ fn check_manifest(
         if Artifact::of_file_name(name) != Some(artifact) {
             return Err(format!("{key}: {name} is not its installer"));
         }
+        crate::updater::validate_asset(
+            &entry.url,
+            version,
+            match arch {
+                Arch::X64 => "x64",
+                Arch::Arm64 => "arm64",
+            },
+        )?;
         let data = read(name)?;
         let signatures = Signatures {
             minisign: &entry.signature,
@@ -129,7 +137,7 @@ mod tests {
         let entry = |arch: &str| {
             let mut fields = json!({
                 "signature": DATA_SIG,
-                "url": format!("https://example.invalid/v1.2.3/Argus_1.2.3_{arch}-setup.exe"),
+                "url": format!("https://github.com/CRFXN5C/Argus-WinUI/releases/download/v1.2.3/Argus_1.2.3_{arch}-setup.exe"),
             });
             if let Some(pq) = pq {
                 fields["pqSignature"] = json!(pq);

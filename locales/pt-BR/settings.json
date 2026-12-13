@@ -525,7 +525,7 @@
       "downloadedOf": "Baixado {received} de {total} de {source}.",
       "checked": "Última verificação: {time}.",
       "checkedFrom": "Última verificação: {time}, de {source}.",
-      "source": "As atualizações vêm do GitHub Releases ou do espelho oficial do Argus. O Argus verifica a assinatura do instalador antes de instalar."
+      "source": "GitHub Releases · CRFXN5C/Argus-WinUI"
     },
     "restart": "Reiniciar e atualizar",
     "download": "Baixar",
@@ -548,13 +548,13 @@
     "route": {
       "label": "Fonte de download",
       "desc": "Os proxies do GitHub são mantidos por terceiros e podem ver o endereço IP deste computador e os arquivos baixados. Os instaladores precisam passar pela verificação de assinatura e versão.",
-      "auto": "Automática (GitHub, espelho oficial e proxies)",
+      "auto": "Automático (GitHub e depois proxies)",
       "direct": "Somente GitHub",
       "proxy": "Somente Proxy do GitHub"
     },
     "proxy": {
       "label": "Proxy do GitHub",
-      "fallback": "Se o GitHub e o espelho oficial estiverem indisponíveis, o Argus tenta este proxy e depois os outros proxies integrados.",
+      "fallback": "Se o GitHub estiver indisponível, este proxy será testado antes dos outros proxies integrados.",
       "only": "Todas as solicitações de atualização passam por este proxy.",
       "custom": "Personalizado…"
     },
