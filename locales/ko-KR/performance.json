@@ -528,6 +528,8 @@
       "nvml": "NVIDIA GPU 코어"
     },
     "engineUtilization": "엔진 사용률",
+    "cudaActive": "CUDA 활성률",
+    "cudaActiveHint": "모니터링 중인 프로세스가 이 GPU에서 CUDA 커널을 실행한 시간의 비율입니다. 겹치는 시간은 한 번만 계산되며 빈 구간은 데이터가 없음을 나타냅니다.",
     "dedicatedMemory": "전용 GPU 메모리",
     "sharedMemory": "공유 GPU 메모리",
     "driverVersion": "드라이버 버전",

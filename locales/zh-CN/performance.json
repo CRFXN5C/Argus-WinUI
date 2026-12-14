@@ -528,6 +528,8 @@
       "nvml": "NVIDIA 核心"
     },
     "engineUtilization": "引擎利用率",
+    "cudaActive": "CUDA 活跃率",
+    "cudaActiveHint": "受监控进程在此 GPU 上执行 CUDA 内核的时间占比。并发时段只计算一次，空白表示没有数据。",
     "dedicatedMemory": "专用 GPU 内存",
     "sharedMemory": "共享 GPU 内存",
     "driverVersion": "驱动版本",

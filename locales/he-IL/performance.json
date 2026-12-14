@@ -544,6 +544,8 @@
       "nvml": "ליבת GPU של NVIDIA"
     },
     "engineUtilization": "ניצול מנועים",
+    "cudaActive": "פעילות CUDA",
+    "cudaActiveHint": "אחוז הזמן שבו תהליכים במעקב הריצו גרעיני CUDA במעבד הגרפי הזה (GPU). פרקי זמן חופפים נספרים פעם אחת. פערים מציינים נתונים חסרים.",
     "dedicatedMemory": "זיכרון GPU ייעודי",
     "sharedMemory": "זיכרון GPU משותף",
     "driverVersion": "גרסת מנהל ההתקן",

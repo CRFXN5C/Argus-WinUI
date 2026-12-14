@@ -7,6 +7,8 @@ mod autostart;
 mod catalog;
 mod commands;
 
+#[cfg(windows)]
+mod cuda_activity;
 mod diagnostics;
 mod disk_reads;
 mod errors;
@@ -386,6 +388,8 @@ pub fn run() -> anyhow::Result<()> {
         let failures_heard = AtomicU64::new(argus_core::history::write_failures_begun());
         let failure_changes_heard = AtomicU64::new(argus_core::history::write_failures_changed());
         move |snapshot: Snapshot| {
+            #[cfg(windows)]
+            let snapshot = cuda_activity::attach(snapshot);
             diagnostics::log_hardware_once(&snapshot);
             if !test || shell::test_tray_delay().is_some() {
                 let mem = snapshot.system.mem_used as f64 / snapshot.system.mem_total.max(1) as f64

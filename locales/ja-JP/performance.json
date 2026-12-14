@@ -538,6 +538,8 @@
       "nvml": "NVIDIA GPUコア"
     },
     "engineUtilization": "エンジン使用率",
+    "cudaActive": "CUDA 稼働率",
+    "cudaActiveHint": "監視対象のプロセスがこの GPU で CUDA カーネルを実行した時間の割合です。重複する時間は一度だけ数えます。空白はデータがない期間です。",
     "dedicatedMemory": "専用 GPU メモリ",
     "sharedMemory": "共有 GPU メモリ",
     "driverVersion": "ドライバーバージョン",

@@ -123,6 +123,9 @@ pub struct GpuStats {
     /// Busiest engine, supplemented by process and GPU-core telemetry, 0–100.
     pub util: f32,
     pub util_source: GpuUtilSource,
+    /// Traced CUDA kernel time in the last second, 0-100. Host-local only.
+    #[serde(skip)]
+    pub cuda_active: Option<f32>,
     /// Per engine name, aligned with `info.engines`.
     pub engines: Vec<f32>,
     #[serde(deserialize_with = "crate::serde_intern::flex_u64")]
@@ -430,6 +433,7 @@ impl GpuTracker {
                     info: a.info.clone(),
                     util: 0.0,
                     util_source: GpuUtilSource::Windows,
+                    cuda_active: None,
                     engines: vec![0.0; a.info.engines.len()],
                     dedicated_used: 0,
                     shared_used: 0,

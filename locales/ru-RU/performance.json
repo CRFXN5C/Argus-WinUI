@@ -553,6 +553,8 @@
       "nvml": "Ядро GPU NVIDIA"
     },
     "engineUtilization": "Использование механизма",
+    "cudaActive": "Активность CUDA",
+    "cudaActiveHint": "Доля времени, когда наблюдаемые процессы выполняли ядра CUDA на этом GPU. Пересечения учитываются один раз. Пропуски означают отсутствие данных.",
     "dedicatedMemory": "Выделенная память GPU",
     "sharedMemory": "Общая память GPU",
     "driverVersion": "Версия драйвера",

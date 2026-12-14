@@ -548,6 +548,8 @@
       "nvml": "Cœur GPU NVIDIA"
     },
     "engineUtilization": "Utilisation du moteur",
+    "cudaActive": "Activité CUDA",
+    "cudaActiveHint": "Part du temps où les processus suivis exécutent des noyaux CUDA sur ce GPU. Les chevauchements comptent une seule fois. Les interruptions indiquent des données manquantes.",
     "dedicatedMemory": "Mémoire GPU dédiée",
     "sharedMemory": "Mémoire GPU partagée",
     "driverVersion": "Version du pilote",

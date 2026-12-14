@@ -556,6 +556,8 @@
       "nvml": "نواة NVIDIA GPU"
     },
     "engineUtilization": "استخدام المحرك",
+    "cudaActive": "نشاط CUDA",
+    "cudaActiveHint": "نسبة الوقت الذي شغّلت فيه العمليات المراقبة أنوية CUDA على وحدة معالجة الرسوميات (GPU) هذه. تُحتسب الفترات المتداخلة مرة واحدة. تشير الفجوات إلى غياب البيانات.",
     "dedicatedMemory": "ذاكرة GPU المخصصة",
     "sharedMemory": "ذاكرة GPU المشتركة",
     "driverVersion": "إصدار برنامج التشغيل",

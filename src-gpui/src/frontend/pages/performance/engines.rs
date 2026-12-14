@@ -817,9 +817,17 @@ impl Desktop {
                 cx,
             )
         };
+        // Keep short trace gaps visible, but never invent a CUDA engine for WDDM.
+        let show_cuda = gpu.cuda_active.is_some()
+            || self
+                .charts
+                .timeline
+                .samples
+                .contains_key(&model::SeriesKey::GpuCudaActive(info.id.clone()));
+        let stack_cuda = show_cuda && width < 600.;
         let pair = div()
             .grid()
-            .grid_cols(2)
+            .grid_cols(if show_cuda && !stack_cuda { 3 } else { 2 })
             .gap(px(16.))
             .flex_grow(1. - share)
             .flex_shrink(1.)
@@ -835,7 +843,28 @@ impl Desktop {
                 "sharedUsed",
                 "performance.gpu.sharedMemory",
                 info.shared_total as f64,
-            )));
+            )))
+            .when(show_cuda, |row| {
+                row.child(
+                    div()
+                        .flex()
+                        .flex_col()
+                        .when(stack_cuda, |chart| chart.col_span_full())
+                        .child(
+                            self.chart_view(
+                                "gpu-cuda-active",
+                                &[Line::new(format!("{prefix}.cudaActive"), p.gpu)],
+                                Some(Scale::Fixed(100.)),
+                                ChartHeight::Fill,
+                                Look::boxed(label("performance.gpu.cudaActive"))
+                                    .top("100%")
+                                    .format(MetricFormat::RoundPercent)
+                                    .min_height(px(SMALL_MIN)),
+                                cx,
+                            ),
+                        ),
+                )
+            });
         let move_state = share_state.clone();
         let drop_state = share_state;
         out.push(
@@ -901,6 +930,21 @@ impl Desktop {
                 None,
             ),
         ];
+        if show_cuda {
+            stats.push(
+                self.hinted(
+                    "gpu-stat-cuda",
+                    Some(label("performance.gpu.cudaActiveHint")),
+                    self.stat(
+                        label("performance.gpu.cudaActive"),
+                        gpu.cuda_active
+                            .map_or_else(|| "—".to_owned(), |v| format!("{v:.1}")),
+                        gpu.cuda_active.map(|_| "%".into()),
+                        None,
+                    ),
+                ),
+            );
+        }
         if let Some(celsius) = gpu.temperature.map(f64::from) {
             stats.push(self.stat(
                 label("performance.gpu.temperature"),

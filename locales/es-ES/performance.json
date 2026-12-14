@@ -548,6 +548,8 @@
       "nvml": "Núcleo de GPU de NVIDIA"
     },
     "engineUtilization": "Utilización del motor",
+    "cudaActive": "Actividad CUDA",
+    "cudaActiveHint": "Porcentaje de tiempo en que los procesos supervisados ejecutan kernels CUDA en esta GPU. Los solapamientos se cuentan una vez. Los huecos indican que faltan datos.",
     "dedicatedMemory": "Memoria dedicada de GPU",
     "sharedMemory": "Memoria compartida de GPU",
     "driverVersion": "Versión del controlador",

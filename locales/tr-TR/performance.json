@@ -540,6 +540,8 @@
       "nvml": "NVIDIA GPU çekirdeği"
     },
     "engineUtilization": "Altyapı kullanımı",
+    "cudaActive": "CUDA etkinliği",
+    "cudaActiveHint": "İzlenen işlemlerin bu GPU üzerinde CUDA çekirdekleri çalıştırdığı sürenin yüzdesi. Çakışan aralıklar bir kez sayılır. Boşluklar eksik verileri gösterir.",
     "dedicatedMemory": "Ayrılmış GPU belleği",
     "sharedMemory": "Paylaşılan GPU belleği",
     "driverVersion": "Sürücü sürümü",

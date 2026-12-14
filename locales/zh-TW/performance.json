@@ -528,6 +528,8 @@
       "nvml": "NVIDIA 核心"
     },
     "engineUtilization": "引擎使用率",
+    "cudaActive": "CUDA 活躍率",
+    "cudaActiveHint": "受監控程序在此 GPU 上執行 CUDA 核心函式的時間占比。重疊時段只計算一次，空白表示沒有資料。",
     "dedicatedMemory": "專用 GPU 記憶體",
     "sharedMemory": "共用 GPU 記憶體",
     "driverVersion": "驅動程式版本",

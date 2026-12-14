@@ -543,6 +543,8 @@
       "nvml": "NVIDIA-GPU-Kern"
     },
     "engineUtilization": "Engine-Auslastung",
+    "cudaActive": "CUDA-Aktivität",
+    "cudaActiveHint": "Zeitanteil, in dem überwachte Prozesse CUDA-Kernel auf dieser GPU ausführen. Überlappungen zählen einmal. Lücken bedeuten fehlende Daten.",
     "dedicatedMemory": "Dedizierter GPU-Speicher",
     "sharedMemory": "Gemeinsamer GPU-Speicher",
     "driverVersion": "Treiberversion",

@@ -540,6 +540,8 @@
       "nvml": "NVIDIA GPU core"
     },
     "engineUtilization": "Engine utilization",
+    "cudaActive": "CUDA active time",
+    "cudaActiveHint": "Percentage of time monitored processes ran CUDA kernels on this GPU. Overlapping intervals count once. Gaps indicate missing data.",
     "dedicatedMemory": "Dedicated GPU memory",
     "sharedMemory": "Shared GPU memory",
     "driverVersion": "Driver version",

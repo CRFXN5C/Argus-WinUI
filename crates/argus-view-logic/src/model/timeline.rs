@@ -63,6 +63,7 @@ pub enum SeriesKey {
     NicRx(String),
     NicTx(String),
     GpuUtil(String),
+    GpuCudaActive(String),
     GpuEngine(String, usize),
     GpuDedicatedUsed(String),
     GpuSharedUsed(String),
@@ -224,6 +225,7 @@ impl SeriesKey {
         }
         match field {
             "util" => Some(Self::GpuUtil(id.to_owned())),
+            "cudaActive" => Some(Self::GpuCudaActive(id.to_owned())),
             "dedicatedUsed" => Some(Self::GpuDedicatedUsed(id.to_owned())),
             "sharedUsed" => Some(Self::GpuSharedUsed(id.to_owned())),
             "temperature" => Some(Self::GpuTemperature(id.to_owned())),
@@ -549,6 +551,9 @@ impl Timeline {
                 gpu.dedicated_used as f64,
             );
             push_some(SeriesKey::GpuSharedUsed(id.clone()), gpu.shared_used as f64);
+            if let Some(v) = finite_opt(gpu.cuda_active) {
+                push_some(SeriesKey::GpuCudaActive(id.clone()), v);
+            }
             if let Some(v) = finite_opt(gpu.temperature) {
                 push_some(SeriesKey::GpuTemperature(id.clone()), v);
             }
@@ -917,6 +922,48 @@ mod tests {
         let survivor = &timeline.processes["1:1000"];
         assert!(survivor.cpu.capacity() <= 16);
         assert!(survivor.mem.capacity() <= 16);
+    }
+
+    #[test]
+    fn cuda_active_keeps_zero_gaps_and_device_identity() {
+        use argus_core::hardware::{GpuInfo, GpuStats};
+
+        let mut timeline = Timeline::new();
+        let gpu = |id: &str, cuda_active| GpuStats {
+            info: {
+                let mut info = GpuInfo::default();
+                info.id = id.to_owned();
+                info.into()
+            },
+            cuda_active,
+            ..Default::default()
+        };
+        let key = SeriesKey::GpuCudaActive("card".into());
+        for (timestamp, value) in [(1, Some(0.)), (2, Some(37.5)), (3, None)] {
+            let mut gpus = vec![gpu("card", value), gpu("other", None)];
+            let slot = usize::from(timestamp == 2);
+            gpus.swap(0, slot);
+            let snapshot = Snapshot {
+                timestamp,
+                hardware: Hardware {
+                    gpus,
+                    ..Default::default()
+                },
+                ..Default::default()
+            };
+            let path = format!("hardware.gpus.{slot}.cudaActive");
+            assert_eq!(SeriesKey::from_path(&snapshot, &path).as_ref(), Some(&key));
+            timeline.push(&snapshot, 1000.);
+        }
+        assert_eq!(
+            timeline.points(&key).unwrap(),
+            [(1., Some(0.)), (2., Some(37.5)), (3., None)]
+        );
+        assert!(
+            !timeline
+                .samples
+                .contains_key(&SeriesKey::GpuCudaActive("other".into()))
+        );
     }
 
     #[test]
