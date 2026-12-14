@@ -1354,6 +1354,7 @@ mod tests {
                 direct_x: None,
             }),
             util: 1.0,
+            cuda_active: None,
             util_source: GpuUtilSource::Windows,
             engines: vec![1.0],
             dedicated_used: 0,
